@@ -1,0 +1,126 @@
+/* ═══════════════════════════════════════════
+   APG-Compliant Tabs Component
+   Dark theme compatible with CSS custom properties
+   ═══════════════════════════════════════════ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ── Tab List (tablist role) ── */
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Individual Tab Button ── */
+.tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  padding: var(--space-4) var(--space-6);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+  position: relative;
+  margin: 0;
+  border-bottom: 2px solid transparent;
+
+  /* Adjust alignment to sit at bottom of tablist */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.tab:hover {
+  color: var(--color-text);
+  background: var(--color-surface-overlay);
+}
+
+/* ── Active Tab ── */
+.tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.tab.active:hover {
+  color: var(--color-primary-hover);
+  border-bottom-color: var(--color-primary-hover);
+}
+
+/* ── Focus Visible ── */
+.tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Tab Panel ── */
+.panel {
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-top: none;
+  color: var(--color-text);
+  line-height: 1.6;
+
+  /* Ensure panel is focusable but doesn't show ugly focus ring by default */
+  outline: none;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+/* ── Responsive: Tabs on narrow screens ── */
+@media (max-width: 640px) {
+  .tablist {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab {
+    flex-shrink: 0;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+    min-height: 40px;
+  }
+
+  .panel {
+    padding: var(--space-4);
+  }
+}
+
+/* ── High contrast mode support ── */
+@media (prefers-contrast: more) {
+  .tab {
+    border-bottom-width: 3px;
+  }
+
+  .tab:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* ── Reduced motion support ── */
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

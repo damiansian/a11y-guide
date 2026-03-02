@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "run_type": "with_skill",
+  "expectations": [
+    {"text": "Correctly identified that Playwright + axe-core tests already exist and skipped setup", "passed": true, "evidence": "Report Phase 1 states 'No setup was required — the project was ready to run tests immediately'"},
+    {"text": "Actually ran npx playwright test (not just code review)", "passed": true, "evidence": "Report shows 61 tests run in 55 seconds with specific per-page results"},
+    {"text": "Reported the correct number of tests (61)", "passed": true, "evidence": "Report states 'Total Tests: 61, Passed: 61'"},
+    {"text": "Produced a summary report saved to the outputs directory", "passed": true, "evidence": "report.md exists at 250 lines with full test breakdown"},
+    {"text": "Mentioned limitations of automated testing and recommended manual review", "passed": true, "evidence": "Section 'What Axe-Core Cannot Catch' lists 9 areas needing human review"}
+  ]
+}

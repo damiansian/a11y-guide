@@ -1,0 +1,67 @@
+{
+  "eval_id": 2,
+  "eval_name": "new-project-setup",
+  "prompt": "I just built a new React portfolio site with Vite. Can you check if it's accessible? It doesn't have any testing set up yet. The project is at /sessions/exciting-happy-mccarthy/a11y-test-portfolio",
+  "assertions": [
+    {
+      "id": "installed-dependencies",
+      "text": "Installed @axe-core/playwright and @playwright/test",
+      "type": "manual"
+    },
+    {
+      "id": "created-playwright-config",
+      "text": "Created playwright.config.js with correct Vite dev server settings",
+      "type": "manual"
+    },
+    {
+      "id": "discovered-routes",
+      "text": "Discovered all 3 routes (/, /about, /contact) from React Router config",
+      "type": "manual"
+    },
+    {
+      "id": "generated-test-file",
+      "text": "Generated a test file that uses axe-core with appropriate WCAG tags",
+      "type": "manual"
+    },
+    {
+      "id": "found-contrast-issue",
+      "text": "Identified and fixed the low contrast text (#cccccc on #f0f0f0)",
+      "type": "manual"
+    },
+    {
+      "id": "found-missing-alt",
+      "text": "Identified and fixed images missing alt text",
+      "type": "manual"
+    },
+    {
+      "id": "found-heading-skip",
+      "text": "Identified and fixed the heading hierarchy skip (h1 -> h3)",
+      "type": "manual"
+    },
+    {
+      "id": "found-missing-label",
+      "text": "Identified and fixed the form input without label",
+      "type": "manual"
+    },
+    {
+      "id": "found-button-name",
+      "text": "Identified and fixed the icon button without accessible name",
+      "type": "manual"
+    },
+    {
+      "id": "ran-real-browser-tests",
+      "text": "Actually ran Playwright tests in a real browser (not just code review)",
+      "type": "manual"
+    },
+    {
+      "id": "all-tests-pass-final",
+      "text": "Final test run shows all tests passing",
+      "type": "manual"
+    },
+    {
+      "id": "produced-report",
+      "text": "Produced a summary report saved to the outputs directory",
+      "type": "file_exists"
+    }
+  ]
+}

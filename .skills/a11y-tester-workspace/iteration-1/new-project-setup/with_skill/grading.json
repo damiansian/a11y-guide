@@ -1,0 +1,18 @@
+{
+  "eval_id": 2,
+  "run_type": "with_skill",
+  "expectations": [
+    {"text": "Installed @axe-core/playwright and @playwright/test", "passed": true, "evidence": "Report Phase 2 lists @axe-core/playwright@4.11.1 and @playwright/test@1.58.2 as installed"},
+    {"text": "Created playwright.config.js with correct Vite dev server settings", "passed": true, "evidence": "Report shows playwright.config.js created with base URL localhost:5173"},
+    {"text": "Discovered all 3 routes (/, /about, /contact) from React Router config", "passed": true, "evidence": "Report Phase 1 lists all 3 routes discovered"},
+    {"text": "Generated a test file that uses axe-core with appropriate WCAG tags", "passed": true, "evidence": "Report shows tests/a11y.spec.js created with axe-core scans"},
+    {"text": "Identified and fixed the low contrast text (#cccccc on #f0f0f0)", "passed": true, "evidence": "Report lists color-contrast fix: #cccccc to #333333"},
+    {"text": "Identified and fixed images missing alt text", "passed": true, "evidence": "Report lists image-alt fix for 4 images"},
+    {"text": "Identified and fixed the heading hierarchy skip (h1 -> h3)", "passed": true, "evidence": "Report lists heading-order fix: h3 changed to h2"},
+    {"text": "Identified and fixed the form input without label", "passed": true, "evidence": "Report lists form label fix with id association"},
+    {"text": "Identified and fixed the icon button without accessible name", "passed": true, "evidence": "Report lists button-name fix with aria-label='Search'"},
+    {"text": "Actually ran Playwright tests in a real browser (not just code review)", "passed": true, "evidence": "Report shows actual Playwright test execution with pass/fail results"},
+    {"text": "Final test run shows all tests passing", "passed": true, "evidence": "Report shows 6/6 tests passing after fixes"},
+    {"text": "Produced a summary report saved to the outputs directory", "passed": true, "evidence": "report.md exists at 400+ lines"}
+  ]
+}

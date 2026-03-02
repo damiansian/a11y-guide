@@ -1,0 +1,23 @@
+{
+  "skill_name": "a11y-tester",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the accessibility tests on my a11y-guide project and fix any failures. The project is at /sessions/exciting-happy-mccarthy/mnt/a11y-guide — it's a React+Vite app with Playwright and axe-core already set up.",
+      "expected_output": "Should detect existing test infrastructure, run npx playwright test, report results (pass or identify failures), fix any issues found, and re-run until clean. Should produce a summary of what passed and what was fixed.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I just built a new React portfolio site with Vite. Can you check if it's accessible? It doesn't have any testing set up yet. The project is at /sessions/exciting-happy-mccarthy/a11y-test-portfolio",
+      "expected_output": "Should detect no existing test infrastructure, install @axe-core/playwright and @playwright/test, create playwright.config.js, discover routes from React Router config, generate tests/a11y.spec.js, run the tests, fix failures, and re-run until clean.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "hey can you make sure my site passes axe? i keep getting contrast errors and some aria stuff. project is /sessions/exciting-happy-mccarthy/mnt/a11y-guide",
+      "expected_output": "Should understand the casual phrasing, run existing tests, identify contrast and ARIA failures specifically, fix them with proper contrast calculations, and verify the fixes pass.",
+      "files": []
+    }
+  ]
+}

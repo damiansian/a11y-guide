@@ -1,0 +1,73 @@
+{
+  "skill_name": "a11y-tester",
+  "iteration": 1,
+  "configurations": [
+    {
+      "name": "with_skill",
+      "label": "With a11y-tester skill",
+      "evals": [
+        {
+          "eval_name": "existing-infra-test",
+          "pass_rate": 1.0,
+          "total_assertions": 5,
+          "passed_assertions": 5,
+          "tokens": 45457,
+          "duration_seconds": 169.7
+        },
+        {
+          "eval_name": "new-project-setup",
+          "pass_rate": 1.0,
+          "total_assertions": 12,
+          "passed_assertions": 12,
+          "tokens": 84434,
+          "duration_seconds": 299.0
+        }
+      ],
+      "aggregate": {
+        "mean_pass_rate": 1.0,
+        "stddev_pass_rate": 0.0,
+        "mean_tokens": 64946,
+        "mean_duration_seconds": 234.4
+      }
+    },
+    {
+      "name": "without_skill",
+      "label": "Baseline (no skill)",
+      "evals": [
+        {
+          "eval_name": "existing-infra-test",
+          "pass_rate": 1.0,
+          "total_assertions": 5,
+          "passed_assertions": 5,
+          "tokens": 40677,
+          "duration_seconds": 109.5
+        },
+        {
+          "eval_name": "new-project-setup",
+          "pass_rate": 0.667,
+          "total_assertions": 12,
+          "passed_assertions": 8,
+          "tokens": 78180,
+          "duration_seconds": 225.7
+        }
+      ],
+      "aggregate": {
+        "mean_pass_rate": 0.834,
+        "stddev_pass_rate": 0.236,
+        "mean_tokens": 59429,
+        "mean_duration_seconds": 167.6
+      }
+    }
+  ],
+  "delta": {
+    "pass_rate": 0.166,
+    "tokens": 5517,
+    "duration_seconds": 66.8
+  },
+  "analyst_observations": [
+    "The skill's main advantage shows on the 'new-project-setup' eval where the baseline fell back to manual code review instead of setting up Playwright + axe-core for real browser testing. The skill correctly guided the agent to install dependencies, create config, and run actual browser tests.",
+    "On the 'existing-infra-test' eval, both with and without skill performed identically — both found the existing tests and ran them. This is expected since the project was already clean.",
+    "The skill adds ~67 seconds of overhead on average, likely from the extra time spent following the structured 6-phase workflow. This is an acceptable tradeoff for the improved testing quality.",
+    "The baseline's custom Node.js test approach for the new project found the same issues but didn't use real browser rendering — it relied on static code analysis. This means it could miss runtime accessibility issues that only appear in the rendered DOM (computed styles, ARIA resolution, focus behavior)."
+  ]
+}

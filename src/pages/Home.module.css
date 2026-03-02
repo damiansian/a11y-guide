@@ -1,0 +1,155 @@
+/* ── Hero ── */
+.page {
+  max-width: 900px;
+}
+
+.hero {
+  margin-bottom: var(--space-12);
+}
+
+.heroTitle {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-4);
+}
+
+.gradient {
+  background: linear-gradient(135deg, var(--color-perceivable), var(--color-robust));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.heroSub {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  max-width: 60ch;
+  line-height: 1.7;
+  margin-bottom: var(--space-8);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.statNumber {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.statLabel {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Principles ── */
+.principleSection {
+  margin-bottom: var(--space-10);
+}
+
+.principleHeader {
+  margin-bottom: var(--space-6);
+}
+
+.principleTitle {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.principleDesc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  max-width: 55ch;
+}
+
+/* ── Guidelines ── */
+.guidelineGroup {
+  margin-bottom: var(--space-6);
+}
+
+.guidelineTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.guidelineNumber {
+  font-family: var(--font-mono);
+}
+
+/* ── Criteria List ── */
+.criteriaList {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.criterionCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.criterionCard:hover,
+.criterionCard:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-surface-raised);
+}
+
+.criterionId {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  white-space: nowrap;
+  min-width: 40px;
+}
+
+.criterionName {
+  font-weight: 500;
+  font-size: var(--text-sm);
+  flex: 1;
+}
+
+.criterionLevel {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--color-bg);
+  white-space: nowrap;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .heroTitle {
+    font-size: 2rem;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}

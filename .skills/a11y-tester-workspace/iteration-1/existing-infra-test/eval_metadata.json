@@ -1,0 +1,32 @@
+{
+  "eval_id": 1,
+  "eval_name": "existing-infra-test",
+  "prompt": "Run the accessibility tests on my a11y-guide project and fix any failures. The project is at /sessions/exciting-happy-mccarthy/mnt/a11y-guide — it's a React+Vite app with Playwright and axe-core already set up.",
+  "assertions": [
+    {
+      "id": "detected-existing-tests",
+      "text": "Correctly identified that Playwright + axe-core tests already exist and skipped setup",
+      "type": "manual"
+    },
+    {
+      "id": "ran-playwright-tests",
+      "text": "Actually ran npx playwright test (not just code review)",
+      "type": "manual"
+    },
+    {
+      "id": "reported-test-count",
+      "text": "Reported the correct number of tests (61)",
+      "type": "manual"
+    },
+    {
+      "id": "produced-report",
+      "text": "Produced a summary report saved to the outputs directory",
+      "type": "file_exists"
+    },
+    {
+      "id": "mentioned-manual-testing",
+      "text": "Mentioned limitations of automated testing and recommended manual review",
+      "type": "manual"
+    }
+  ]
+}

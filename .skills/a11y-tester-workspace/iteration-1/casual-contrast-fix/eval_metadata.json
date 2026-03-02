@@ -1,0 +1,6 @@
+{
+  "eval_id": 3,
+  "eval_name": "casual-contrast-fix",
+  "prompt": "hey can you make sure my site passes axe? i keep getting contrast errors and some aria stuff. project is /sessions/exciting-happy-mccarthy/mnt/a11y-guide",
+  "assertions": []
+}
