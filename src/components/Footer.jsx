@@ -1,4 +1,5 @@
 import styles from './Footer.module.css'
+import ExternalLink from './ExternalLink'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -11,13 +12,9 @@ export default function Footer() {
         </p>
         <p className={styles.standard}>
           Referencing{' '}
-          <a
-            href="https://www.w3.org/TR/WCAG22/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <ExternalLink href="https://www.w3.org/TR/WCAG22/">
             WCAG 2.2
-          </a>{' '}
+          </ExternalLink>{' '}
           &mdash; Web Content Accessibility Guidelines
         </p>
       </div>

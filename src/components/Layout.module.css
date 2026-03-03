@@ -18,6 +18,11 @@
   outline: none;
 }
 
+.main:focus,
+.main:focus-visible {
+  outline: none;
+}
+
 @media (max-width: 900px) {
   .layout {
     flex-direction: column;

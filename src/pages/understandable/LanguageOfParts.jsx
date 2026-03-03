@@ -1,181 +1,241 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import ExamplePair from '../../components/ExamplePair'
 
-// Screen reader simulation component
-function ScreenReaderSimulation({ content, language, isCorrect }) {
-  const styles = {
-    container: {
-      background: '#0a0e1a',
-      border: '2px solid #2a3441',
-      borderRadius: '8px',
-      padding: '16px',
-      marginTop: '12px',
-      fontFamily: 'var(--font-mono)',
-      fontSize: '13px',
-      lineHeight: '1.6',
-      color: isCorrect ? '#4ade80' : '#f87171',
-      position: 'relative',
-    },
-    label: {
-      display: 'block',
-      fontSize: '11px',
-      color: '#94a3b8',
-      textTransform: 'uppercase',
-      letterSpacing: '0.5px',
-      marginBottom: '8px',
-      fontWeight: '600',
-    },
-    dot: {
-      display: 'inline-block',
-      width: '8px',
-      height: '8px',
-      borderRadius: '50%',
-      background: isCorrect ? '#4ade80' : '#f87171',
-      marginRight: '6px',
-      marginBottom: '2px',
-    },
-    text: {
-      wordBreak: 'break-word',
-    },
+// Reusable audio player for screen reader demos
+function AudioDemo({ src, label, isCorrect }) {
+  const audioRef = useRef(null)
+  const [playing, setPlaying] = useState(false)
+
+  const toggle = () => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (playing) {
+      audio.pause()
+      audio.currentTime = 0
+      setPlaying(false)
+    } else {
+      audio.play()
+      setPlaying(true)
+    }
   }
 
+  const handleEnded = () => setPlaying(false)
+
+  const accent = isCorrect
+    ? { color: '#4ade80', border: 'rgba(74,222,128,0.4)', bg: 'rgba(74,222,128,0.15)' }
+    : { color: '#f87171', border: 'rgba(248,113,113,0.4)', bg: 'rgba(248,113,113,0.15)' }
+
   return (
-    <div style={styles.container}>
-      <span style={styles.label}>
-        <span style={styles.dot} />
-        {language} Screen Reader Output
-      </span>
-      <div style={styles.text}>{content}</div>
+    <div
+      style={{
+        background: '#0a0e1a',
+        border: '2px solid #2a3441',
+        borderRadius: '8px',
+        padding: '16px',
+        marginTop: '12px',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: '8px',
+        }}
+      >
+        <span
+          style={{
+            fontSize: '11px',
+            color: '#94a3b8',
+            textTransform: 'uppercase',
+            letterSpacing: '0.5px',
+            fontWeight: '600',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-block',
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              background: accent.color,
+            }}
+          />
+          Listen to screen reader
+        </span>
+        <button
+          className="langparts-btn"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            padding: '4px 12px',
+            background: playing ? accent.bg : 'transparent',
+            border: `1px solid ${accent.border}`,
+            borderRadius: '4px',
+            color: accent.color,
+            fontSize: '12px',
+            fontFamily: 'var(--font-sans)',
+            fontWeight: '600',
+            cursor: 'pointer',
+          }}
+          onClick={toggle}
+          aria-label={playing ? 'Stop audio demo' : `Play ${label} pronunciation demo`}
+        >
+          {playing ? '■ Stop' : '▶ Listen'}
+          <span style={{ fontSize: '11px', fontWeight: '400', color: '#94a3b8' }}>
+            ({label})
+          </span>
+        </button>
+      </div>
+      <audio ref={audioRef} src={src} preload="metadata" onEnded={handleEnded} />
     </div>
   )
 }
 
 // Good example: Multilingual content with lang attributes
 function GoodExample() {
-  const [showHTML, setShowHTML] = useState(false)
-
   return (
-    <div>
-      <div
-        style={{
-          background: 'var(--color-surface-raised)',
-          border: '2px solid var(--color-good-border)',
-          borderRadius: '8px',
-          padding: '20px',
-          marginBottom: '16px',
-        }}
-      >
+    <>
+      <style>{`
+        .langparts-btn:focus-visible {
+          outline: 2px solid #38bdf8;
+          outline-offset: 2px;
+        }
+      `}</style>
+      <div>
         <div
           style={{
-            background: '#1a1f2e',
-            border: '1px solid #2a3441',
-            borderRadius: '6px',
-            padding: '14px',
-            fontSize: '13px',
-            fontFamily: 'var(--font-mono)',
+            background: 'var(--color-surface-raised)',
+            border: '2px solid var(--color-good-border)',
+            borderRadius: '8px',
+            padding: '20px',
             marginBottom: '16px',
-            color: '#cbd5e1',
-            overflow: 'auto',
-            maxHeight: '120px',
           }}
         >
-          &lt;p&gt;An Estonian friend greeted me: &lt;span{' '}
-          <span style={{ color: '#4ade80' }}>lang="et"</span>&gt;"Kas sa räägid inglise
-          keelt?"&lt;/span&gt;&lt;/p&gt;
+          <div
+            style={{
+              background: '#1a1f2e',
+              border: '1px solid #2a3441',
+              borderRadius: '6px',
+              padding: '14px',
+              fontSize: '13px',
+              fontFamily: 'var(--font-mono)',
+              marginBottom: '16px',
+              color: '#cbd5e1',
+              overflow: 'auto',
+              maxHeight: '120px',
+            }}
+          >
+            &lt;p&gt;An Estonian friend greeted me: &lt;span{' '}
+            <span style={{ color: '#4ade80' }}>lang="et"</span>&gt;"Kas sa räägid inglise
+            keelt?"&lt;/span&gt;&lt;/p&gt;
+          </div>
+          <p style={{ color: 'var(--color-text)', lineHeight: '1.8', marginBottom: '16px' }}>
+            An Estonian friend greeted me:{' '}
+            <span style={{ fontStyle: 'italic', color: '#a78bfa' }} lang="et">
+              "Kas sa räägid inglise keelt?"
+            </span>
+          </p>
+          <p style={{ color: 'var(--color-text)', lineHeight: '1.8', fontSize: '13px' }}>
+            <strong>Translation:</strong> "Do you speak English?"
+          </p>
         </div>
-        <p style={{ color: 'var(--color-text)', lineHeight: '1.8', marginBottom: '16px' }}>
-          An Estonian friend greeted me:{' '}
-          <span style={{ fontStyle: 'italic', color: '#a78bfa' }} lang="et">
-            "Kas sa räägid inglise keelt?"
-          </span>
-        </p>
-        <p style={{ color: 'var(--color-text)', lineHeight: '1.8', fontSize: '13px' }}>
-          <strong>Translation:</strong> "Do you speak English?"
+
+        <AudioDemo
+          src="/audio/lang-parts-good.mp3"
+          label="Switches to Estonian voice"
+          isCorrect={true}
+        />
+
+        <p
+          style={{
+            fontSize: '12px',
+            color: '#94a3b8',
+            marginTop: '12px',
+            lineHeight: '1.6',
+          }}
+        >
+          ✓ The span with lang="et" signals the screen reader to switch to Estonian
+          pronunciation. Users hear the Estonian phrase with correct pronunciation and
+          emphasis, making the content clear.
         </p>
       </div>
-
-      <ScreenReaderSimulation
-        content={'[English] An Estonian friend greeted me: [switches to Estonian] "Kahs sah rahgeed inglise kelt?" [switches back to English]'}
-        language="English"
-        isCorrect={true}
-      />
-
-      <p
-        style={{
-          fontSize: '12px',
-          color: '#94a3b8',
-          marginTop: '12px',
-          lineHeight: '1.6',
-        }}
-      >
-        ✓ The span with lang="et" signals the screen reader to switch to Estonian
-        pronunciation. Users hear the Estonian phrase with correct pronunciation and
-        emphasis, making the content clear.
-      </p>
-    </div>
+    </>
   )
 }
 
 // Bad example: Same content without lang attributes
 function BadExample() {
   return (
-    <div role="presentation">
-      <div
-        style={{
-          background: 'var(--color-surface-raised)',
-          border: '2px solid var(--color-bad-border)',
-          borderRadius: '8px',
-          padding: '20px',
-          marginBottom: '16px',
-        }}
-      >
+    <>
+      <style>{`
+        .langparts-btn:focus-visible {
+          outline: 2px solid #38bdf8;
+          outline-offset: 2px;
+        }
+      `}</style>
+      <div role="presentation">
         <div
           style={{
-            background: '#1a1f2e',
-            border: '1px solid #2a3441',
-            borderRadius: '6px',
-            padding: '14px',
-            fontSize: '13px',
-            fontFamily: 'var(--font-mono)',
+            background: 'var(--color-surface-raised)',
+            border: '2px solid var(--color-bad-border)',
+            borderRadius: '8px',
+            padding: '20px',
             marginBottom: '16px',
-            color: '#cbd5e1',
-            overflow: 'auto',
-            maxHeight: '120px',
           }}
         >
-          &lt;p&gt;An Estonian friend greeted me: &lt;span&gt;"Kas sa räägid inglise
-          keelt?"&lt;/span&gt;&lt;/p&gt;
+          <div
+            style={{
+              background: '#1a1f2e',
+              border: '1px solid #2a3441',
+              borderRadius: '6px',
+              padding: '14px',
+              fontSize: '13px',
+              fontFamily: 'var(--font-mono)',
+              marginBottom: '16px',
+              color: '#cbd5e1',
+              overflow: 'auto',
+              maxHeight: '120px',
+            }}
+          >
+            &lt;p&gt;An Estonian friend greeted me: &lt;span&gt;"Kas sa räägid inglise
+            keelt?"&lt;/span&gt;&lt;/p&gt;
+          </div>
+          <p style={{ color: 'var(--color-text)', lineHeight: '1.8', marginBottom: '16px' }}>
+            An Estonian friend greeted me:{' '}
+            <span style={{ fontStyle: 'italic', color: '#a78bfa' }}>
+              "Kas sa räägid inglise keelt?"
+            </span>
+          </p>
+          <p style={{ color: 'var(--color-text)', lineHeight: '1.8', fontSize: '13px' }}>
+            <strong>Translation:</strong> "Do you speak English?"
+          </p>
         </div>
-        <p style={{ color: 'var(--color-text)', lineHeight: '1.8', marginBottom: '16px' }}>
-          An Estonian friend greeted me:{' '}
-          <span style={{ fontStyle: 'italic', color: '#a78bfa' }}>
-            "Kas sa räägid inglise keelt?"
-          </span>
-        </p>
-        <p style={{ color: 'var(--color-text)', lineHeight: '1.8', fontSize: '13px' }}>
-          <strong>Translation:</strong> "Do you speak English?"
+
+        <AudioDemo
+          src="/audio/lang-parts-bad.mp3"
+          label="English voice throughout"
+          isCorrect={false}
+        />
+
+        <p
+          style={{
+            fontSize: '12px',
+            color: '#f87171',
+            marginTop: '12px',
+            lineHeight: '1.6',
+          }}
+        >
+          × Without the lang attribute, the screen reader applies English pronunciation
+          rules to Estonian text. The result is incomprehensible mispronunciations that
+          destroy the meaning and context of the foreign language passage.
         </p>
       </div>
-
-      <ScreenReaderSimulation
-        content="[English pronunciation throughout] An English friend greeted me: Kahs sah RAH-gid IN-glish KELT? [struggles with Estonian phonetics]"
-        language="English"
-        isCorrect={false}
-      />
-
-      <p
-        style={{
-          fontSize: '12px',
-          color: '#f87171',
-          marginTop: '12px',
-          lineHeight: '1.6',
-        }}
-      >
-        × Without the lang attribute, the screen reader applies English pronunciation
-        rules to Estonian text. The result is incomprehensible mispronunciations that
-        destroy the meaning and context of the foreign language passage.
-      </p>
-    </div>
+    </>
   )
 }
 

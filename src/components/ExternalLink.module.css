@@ -1,0 +1,6 @@
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.25em;
+  flex-shrink: 0;
+}

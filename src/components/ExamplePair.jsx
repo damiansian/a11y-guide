@@ -1,6 +1,65 @@
 import { useState, useId } from 'react'
 import styles from './ExamplePair.module.css'
 
+const wcagSlugs = {
+  '1.1.1': 'non-text-content',
+  '1.2.1': 'audio-only-and-video-only-prerecorded',
+  '1.2.2': 'captions-prerecorded',
+  '1.2.3': 'audio-description-or-media-alternative-prerecorded',
+  '1.2.4': 'captions-live',
+  '1.2.5': 'audio-description-prerecorded',
+  '1.3.1': 'info-and-relationships',
+  '1.3.2': 'meaningful-sequence',
+  '1.3.3': 'sensory-characteristics',
+  '1.3.4': 'orientation',
+  '1.3.5': 'identify-input-purpose',
+  '1.4.1': 'use-of-color',
+  '1.4.2': 'audio-control',
+  '1.4.3': 'contrast-minimum',
+  '1.4.4': 'resize-text',
+  '1.4.5': 'images-of-text',
+  '1.4.10': 'reflow',
+  '1.4.11': 'non-text-contrast',
+  '1.4.12': 'text-spacing',
+  '1.4.13': 'content-on-hover-or-focus',
+  '2.1.1': 'keyboard',
+  '2.1.2': 'no-keyboard-trap',
+  '2.1.4': 'character-key-shortcuts',
+  '2.2.1': 'timing-adjustable',
+  '2.2.2': 'pause-stop-hide',
+  '2.3.1': 'three-flashes-or-below-threshold',
+  '2.4.1': 'bypass-blocks',
+  '2.4.2': 'page-titled',
+  '2.4.3': 'focus-order',
+  '2.4.4': 'link-purpose-in-context',
+  '2.4.5': 'multiple-ways',
+  '2.4.6': 'headings-and-labels',
+  '2.4.7': 'focus-visible',
+  '2.4.11': 'focus-not-obscured-minimum',
+  '2.4.13': 'focus-appearance',
+  '2.5.1': 'pointer-gestures',
+  '2.5.2': 'pointer-cancellation',
+  '2.5.3': 'label-in-name',
+  '2.5.4': 'motion-actuation',
+  '2.5.7': 'dragging-movements',
+  '2.5.8': 'target-size-minimum',
+  '3.1.1': 'language-of-page',
+  '3.1.2': 'language-of-parts',
+  '3.2.1': 'on-focus',
+  '3.2.2': 'on-input',
+  '3.2.3': 'consistent-navigation',
+  '3.2.4': 'consistent-identification',
+  '3.2.6': 'consistent-help',
+  '3.3.1': 'error-identification',
+  '3.3.2': 'labels-or-instructions',
+  '3.3.3': 'error-suggestion',
+  '3.3.4': 'error-prevention-legal-financial-data',
+  '3.3.7': 'redundant-entry',
+  '3.3.8': 'accessible-authentication-minimum',
+  '4.1.2': 'name-role-value',
+  '4.1.3': 'status-messages',
+}
+
 const testingLabels = {
   auto: 'axe-core: detectable',
   partial: 'axe-core: partial',
@@ -32,7 +91,24 @@ export default function ExamplePair({
       {/* ── Header ── */}
       <header className={styles.header}>
         <div className={styles.meta}>
-          <span className={styles.criterionBadge}>WCAG {criterion}</span>
+          {wcagSlugs[criterion] ? (
+            <a
+              href={`https://www.w3.org/WAI/WCAG22/Understanding/${wcagSlugs[criterion]}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.criterionBadge}
+            >
+              WCAG {criterion}
+              <svg className={styles.externalIcon} aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              <span className={styles.srOnly}>(opens in a new window)</span>
+            </a>
+          ) : (
+            <span className={styles.criterionBadge}>WCAG {criterion}</span>
+          )}
           <span
             className={styles.levelBadge}
             style={{

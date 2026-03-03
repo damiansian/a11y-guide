@@ -1,167 +1,231 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import ExamplePair from '../../components/ExamplePair'
 
-// Screen reader simulation component
-function ScreenReaderSimulation({ content, language, isCorrect }) {
-  const styles = {
-    container: {
-      background: '#0a0e1a',
-      border: '2px solid #2a3441',
-      borderRadius: '8px',
-      padding: '16px',
-      marginTop: '12px',
-      fontFamily: 'var(--font-mono)',
-      fontSize: '13px',
-      lineHeight: '1.6',
-      color: isCorrect ? '#4ade80' : '#f87171',
-      position: 'relative',
-    },
-    label: {
-      display: 'block',
-      fontSize: '11px',
-      color: '#94a3b8',
-      textTransform: 'uppercase',
-      letterSpacing: '0.5px',
-      marginBottom: '8px',
-      fontWeight: '600',
-    },
-    dot: {
-      display: 'inline-block',
-      width: '8px',
-      height: '8px',
-      borderRadius: '50%',
-      background: isCorrect ? '#4ade80' : '#f87171',
-      marginRight: '6px',
-      marginBottom: '2px',
-    },
-    text: {
-      wordBreak: 'break-word',
-    },
+// Reusable audio player for screen reader demos
+function AudioDemo({ src, label, isCorrect }) {
+  const audioRef = useRef(null)
+  const [playing, setPlaying] = useState(false)
+
+  const toggle = () => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (playing) {
+      audio.pause()
+      audio.currentTime = 0
+      setPlaying(false)
+    } else {
+      audio.play()
+      setPlaying(true)
+    }
   }
 
+  const handleEnded = () => setPlaying(false)
+
+  const accent = isCorrect
+    ? { color: '#4ade80', border: 'rgba(74,222,128,0.4)', bg: 'rgba(74,222,128,0.15)' }
+    : { color: '#f87171', border: 'rgba(248,113,113,0.4)', bg: 'rgba(248,113,113,0.15)' }
+
   return (
-    <div style={styles.container}>
-      <span style={styles.label}>
-        <span style={styles.dot} />
-        {language} Screen Reader Output
-      </span>
-      <div style={styles.text}>{content}</div>
+    <div
+      style={{
+        background: '#0a0e1a',
+        border: '2px solid #2a3441',
+        borderRadius: '8px',
+        padding: '16px',
+        marginTop: '12px',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: '8px',
+        }}
+      >
+        <span
+          style={{
+            fontSize: '11px',
+            color: '#94a3b8',
+            textTransform: 'uppercase',
+            letterSpacing: '0.5px',
+            fontWeight: '600',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-block',
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              background: accent.color,
+            }}
+          />
+          Listen to screen reader
+        </span>
+        <button
+          className="langpage-btn"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            padding: '4px 12px',
+            background: playing ? accent.bg : 'transparent',
+            border: `1px solid ${accent.border}`,
+            borderRadius: '4px',
+            color: accent.color,
+            fontSize: '12px',
+            fontFamily: 'var(--font-sans)',
+            fontWeight: '600',
+            cursor: 'pointer',
+          }}
+          onClick={toggle}
+          aria-label={playing ? 'Stop audio demo' : `Play ${label} pronunciation demo`}
+        >
+          {playing ? '■ Stop' : '▶ Listen'}
+          <span style={{ fontSize: '11px', fontWeight: '400', color: '#94a3b8' }}>
+            ({label})
+          </span>
+        </button>
+      </div>
+      <audio ref={audioRef} src={src} preload="metadata" onEnded={handleEnded} />
     </div>
   )
 }
 
 // Good example: HTML with lang="en"
 function GoodExample() {
-  const [showHTML, setShowHTML] = useState(false)
+  const sampleText =
+    'The quick brown fox jumps over the lazy dog. This is a complete English sentence with all 26 letters of the alphabet.'
 
   return (
-    <div>
-      <div
-        style={{
-          background: 'var(--color-surface-raised)',
-          border: '2px solid var(--color-good-border)',
-          borderRadius: '8px',
-          padding: '20px',
-          marginBottom: '16px',
-        }}
-      >
+    <>
+      <style>{`
+        .langpage-btn:focus-visible {
+          outline: 2px solid #38bdf8;
+          outline-offset: 2px;
+        }
+      `}</style>
+      <div>
         <div
           style={{
-            background: '#1a1f2e',
-            border: '1px solid #2a3441',
-            borderRadius: '6px',
-            padding: '14px',
-            fontSize: '13px',
-            fontFamily: 'var(--font-mono)',
-            marginBottom: '12px',
-            color: '#cbd5e1',
+            background: 'var(--color-surface-raised)',
+            border: '2px solid var(--color-good-border)',
+            borderRadius: '8px',
+            padding: '20px',
+            marginBottom: '16px',
           }}
         >
-          &lt;html <span style={{ color: '#4ade80' }}>lang="en"</span>&gt;
+          <div
+            style={{
+              background: '#1a1f2e',
+              border: '1px solid #2a3441',
+              borderRadius: '6px',
+              padding: '14px',
+              fontSize: '13px',
+              fontFamily: 'var(--font-mono)',
+              marginBottom: '12px',
+              color: '#cbd5e1',
+            }}
+          >
+            &lt;html <span style={{ color: '#4ade80' }}>lang="en"</span>&gt;
+          </div>
+          <p style={{ color: 'var(--color-text)', lineHeight: '1.8' }}>
+            {sampleText} A screen reader configured for any language will
+            automatically switch to English pronunciation for this content.
+          </p>
         </div>
-        <p style={{ color: 'var(--color-text)', lineHeight: '1.8' }}>
-          The quick brown fox jumps over the lazy dog. This is a complete English
-          sentence with all 26 letters of the alphabet. A screen reader configured
-          for any language will automatically switch to English pronunciation for this
-          content.
+
+        <AudioDemo
+          src="/audio/lang-page-good.mp3"
+          label="English voice"
+          isCorrect={true}
+        />
+
+        <p
+          style={{
+            fontSize: '12px',
+            color: '#94a3b8',
+            marginTop: '12px',
+            lineHeight: '1.6',
+          }}
+        >
+          ✓ The HTML lang attribute tells the screen reader to use English
+          pronunciation rules, regardless of the user's system language. Press
+          "Listen" to hear correct English pronunciation.
         </p>
       </div>
-
-      <ScreenReaderSimulation
-        content="[English pronunciation] The quick brown fox jumps over the lazy dog. This is a complete English sentence with all twenty-six letters of the alphabet."
-        language="French"
-        isCorrect={true}
-      />
-
-      <p
-        style={{
-          fontSize: '12px',
-          color: '#94a3b8',
-          marginTop: '12px',
-          lineHeight: '1.6',
-        }}
-      >
-        ✓ The HTML lang attribute tells the screen reader to use English pronunciation rules,
-        regardless of the user's system language. This is why it's important even for
-        English-only pages.
-      </p>
-    </div>
+    </>
   )
 }
 
 // Bad example: HTML without lang attribute
 function BadExample() {
+  const sampleText =
+    'The quick brown fox jumps over the lazy dog. This is a complete English sentence with all 26 letters of the alphabet.'
+
   return (
-    <div role="presentation">
-      <div
-        style={{
-          background: 'var(--color-surface-raised)',
-          border: '2px solid var(--color-bad-border)',
-          borderRadius: '8px',
-          padding: '20px',
-          marginBottom: '16px',
-        }}
-      >
+    <>
+      <style>{`
+        .langpage-btn:focus-visible {
+          outline: 2px solid #38bdf8;
+          outline-offset: 2px;
+        }
+      `}</style>
+      <div role="presentation">
         <div
           style={{
-            background: '#1a1f2e',
-            border: '1px solid #2a3441',
-            borderRadius: '6px',
-            padding: '14px',
-            fontSize: '13px',
-            fontFamily: 'var(--font-mono)',
-            marginBottom: '12px',
-            color: '#cbd5e1',
+            background: 'var(--color-surface-raised)',
+            border: '2px solid var(--color-bad-border)',
+            borderRadius: '8px',
+            padding: '20px',
+            marginBottom: '16px',
           }}
         >
-          &lt;html&gt;
+          <div
+            style={{
+              background: '#1a1f2e',
+              border: '1px solid #2a3441',
+              borderRadius: '6px',
+              padding: '14px',
+              fontSize: '13px',
+              fontFamily: 'var(--font-mono)',
+              marginBottom: '12px',
+              color: '#cbd5e1',
+            }}
+          >
+            &lt;html&gt;
+          </div>
+          <p style={{ color: 'var(--color-text)', lineHeight: '1.8' }}>
+            {sampleText} A screen reader configured for French will apply French
+            pronunciation rules to this English text.
+          </p>
         </div>
-        <p style={{ color: 'var(--color-text)', lineHeight: '1.8' }}>
-          The quick brown fox jumps over the lazy dog. This is a complete English
-          sentence with all 26 letters of the alphabet. A screen reader configured
-          for French will apply French pronunciation rules.
+
+        <AudioDemo
+          src="/audio/lang-page-bad.mp3"
+          label="French voice reading English"
+          isCorrect={false}
+        />
+
+        <p
+          style={{
+            fontSize: '12px',
+            color: '#f87171',
+            marginTop: '12px',
+            lineHeight: '1.6',
+          }}
+        >
+          × Without the lang attribute, screen readers default to the user's
+          system language. Press "Listen" to hear how a French voice mangles
+          English text — this is what a French-speaking screen reader user would
+          hear.
         </p>
       </div>
-
-      <ScreenReaderSimulation
-        content="[French pronunciation] Ze kveek bru-own fox joomps ov-air ze la-zee dog. Zis is un com-plete English sen-tence..."
-        language="French"
-        isCorrect={false}
-      />
-
-      <p
-        style={{
-          fontSize: '12px',
-          color: '#f87171',
-          marginTop: '12px',
-          lineHeight: '1.6',
-        }}
-      >
-        × Without the lang attribute, screen readers default to the user's system
-        language. A French user's screen reader applies French pronunciation rules to
-        English text, making it unintelligible. This is a critical accessibility failure.
-      </p>
-    </div>
+    </>
   )
 }
 
@@ -269,7 +333,7 @@ export default function LanguageOfPage() {
   return (
     <ExamplePair
       criterion="3.1.1"
-        testing="auto"
+      testing="auto"
       level="A"
       title="Language of Page"
       principle="Understandable"

@@ -1,292 +1,367 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import ExamplePair from '../../components/ExamplePair'
 
-// Good example: Form inputs with normal focus behavior
+// Good example: Form with inline help text via aria-describedby — no dialogs on focus
 function GoodExample() {
-  const [firstName, setFirstName] = useState('')
-  const [lastName, setLastName] = useState('')
-  const [country, setCountry] = useState('')
+  const inputStyle = {
+    width: '100%',
+    padding: '10px',
+    background: 'var(--color-surface)',
+    border: '2px solid var(--color-border)',
+    borderRadius: '6px',
+    color: 'var(--color-text)',
+    fontSize: '14px',
+    fontFamily: 'var(--font-sans)',
+    transition: 'border-color 150ms ease',
+  }
 
-  const styles = {
-    container: {
-      background: 'var(--color-surface-raised)',
-      border: '2px solid var(--color-good-border)',
-      borderRadius: '8px',
-      padding: '20px',
-    },
-    formGroup: {
-      marginBottom: '16px',
-    },
-    label: {
-      display: 'block',
-      marginBottom: '6px',
-      fontSize: '14px',
-      fontWeight: '600',
-      color: 'var(--color-text)',
-    },
-    input: {
-      width: '100%',
-      padding: '10px',
-      background: 'var(--color-surface)',
-      border: '2px solid var(--color-border)',
-      borderRadius: '6px',
-      color: 'var(--color-text)',
-      fontSize: '14px',
-      fontFamily: 'var(--font-sans)',
-      transition: 'border-color 150ms ease',
-    },
-    select: {
-      width: '100%',
-      padding: '10px',
-      background: 'var(--color-surface)',
-      border: '2px solid var(--color-border)',
-      borderRadius: '6px',
-      color: 'var(--color-text)',
-      fontSize: '14px',
-      fontFamily: 'var(--font-sans)',
-      cursor: 'pointer',
-      transition: 'border-color 150ms ease',
-    },
-    status: {
-      marginTop: '16px',
-      padding: '12px',
-      background: 'rgba(74, 222, 128, 0.1)',
-      border: '1px solid rgba(74, 222, 128, 0.3)',
-      borderRadius: '6px',
-      fontSize: '13px',
-      color: '#4ade80',
-    },
+  const helpStyle = {
+    fontSize: '12px',
+    color: 'var(--color-text-muted)',
+    marginTop: '4px',
+    lineHeight: '1.5',
   }
 
   return (
-    <div style={styles.container}>
-      <form style={{ pointerEvents: 'auto' }}>
-        <div style={styles.formGroup}>
-          <label htmlFor="good-first" style={styles.label}>
-            First Name
-          </label>
-          <input
-            id="good-first"
-            type="text"
-            placeholder="Enter your first name"
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            onFocus={() => {
-              console.log('First name field focused')
+    <div
+      style={{
+        background: 'var(--color-surface-raised)',
+        border: '2px solid var(--color-good-border)',
+        borderRadius: '8px',
+        padding: '20px',
+      }}
+    >
+      <p
+        style={{
+          fontSize: '12px',
+          color: 'var(--color-text-muted)',
+          marginBottom: '16px',
+          lineHeight: '1.5',
+        }}
+      >
+        Tab through these fields. Help text is always visible — no dialogs appear.
+      </p>
+
+      <form>
+        <div style={{ marginBottom: '16px' }}>
+          <label
+            htmlFor="good-name"
+            style={{
+              display: 'block',
+              marginBottom: '6px',
+              fontSize: '14px',
+              fontWeight: '600',
+              color: 'var(--color-text)',
             }}
-            className="onfocus-input"
-            style={styles.input}
-          />
-          <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '4px' }}>
-            Focus this field and notice nothing unexpected happens.
-          </p>
-        </div>
-
-        <div style={styles.formGroup}>
-          <label htmlFor="good-last" style={styles.label}>
-            Last Name
+          >
+            Full Name
           </label>
           <input
-            id="good-last"
+            id="good-name"
             type="text"
-            placeholder="Enter your last name"
-            value={lastName}
-            onChange={(e) => setLastName(e.target.value)}
+            placeholder="Enter full name"
+            aria-describedby="good-name-help"
             className="onfocus-input"
-            style={styles.input}
+            style={inputStyle}
           />
-        </div>
-
-        <div style={styles.formGroup}>
-          <label htmlFor="good-country" style={styles.label}>
-            Country
-          </label>
-          <select
-            id="good-country"
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-            className="onfocus-select"
-            style={styles.select}
-          >
-            <option value="">Select a country</option>
-            <option value="usa">United States</option>
-            <option value="canada">Canada</option>
-            <option value="uk">United Kingdom</option>
-            <option value="australia">Australia</option>
-            <option value="india">India</option>
-          </select>
-          <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '4px' }}>
-            Use Tab to move through fields. Only the visual focus outline changes.
+          <p id="good-name-help" style={helpStyle}>
+            Enter your full legal name as it appears on your ID.
           </p>
         </div>
 
-        <div style={styles.status}>
-          ✓ <strong>Predictable behavior:</strong> Focusing fields only shows a focus
-          outline. No modals, redirects, or unexpected context changes. Users can
-          navigate with confidence.
+        <div style={{ marginBottom: '16px' }}>
+          <label
+            htmlFor="good-email"
+            style={{
+              display: 'block',
+              marginBottom: '6px',
+              fontSize: '14px',
+              fontWeight: '600',
+              color: 'var(--color-text)',
+            }}
+          >
+            Email
+          </label>
+          <input
+            id="good-email"
+            type="email"
+            placeholder="Enter email"
+            aria-describedby="good-email-help"
+            className="onfocus-input"
+            style={inputStyle}
+          />
+          <p id="good-email-help" style={helpStyle}>
+            We will send a confirmation link to this address.
+          </p>
+        </div>
+
+        <div style={{ marginBottom: '16px' }}>
+          <label
+            htmlFor="good-phone"
+            style={{
+              display: 'block',
+              marginBottom: '6px',
+              fontSize: '14px',
+              fontWeight: '600',
+              color: 'var(--color-text)',
+            }}
+          >
+            Phone
+          </label>
+          <input
+            id="good-phone"
+            type="tel"
+            placeholder="Enter phone number"
+            aria-describedby="good-phone-help"
+            className="onfocus-input"
+            style={inputStyle}
+          />
+          <p id="good-phone-help" style={helpStyle}>
+            Include area code. International format accepted.
+          </p>
         </div>
       </form>
+
+      <div
+        style={{
+          marginTop: '8px',
+          padding: '12px',
+          background: 'rgba(74, 222, 128, 0.1)',
+          border: '1px solid rgba(74, 222, 128, 0.3)',
+          borderRadius: '6px',
+          fontSize: '13px',
+          color: '#4ade80',
+        }}
+      >
+        ✓ <strong>Predictable behavior:</strong> Help text is inline via{' '}
+        <code style={{ background: 'rgba(74,222,128,0.15)', border: 'none', color: '#4ade80' }}>
+          aria-describedby
+        </code>
+        . Screen readers announce it on focus — no dialogs, no stolen focus.
+      </div>
     </div>
   )
 }
 
-// Bad example: Dropdown that triggers unexpected context change on focus
+// Bad example: Help dialog that opens on focus — steals keyboard focus
 function BadExample() {
-  const [triggered, setTriggered] = useState(false)
-  const [triggerCount, setTriggerCount] = useState(0)
+  const [dialogField, setDialogField] = useState(null)
+  const closeRef = useRef(null)
 
-  const handleFocus = () => {
-    setTriggered(true)
-    setTriggerCount((c) => c + 1)
+  const fieldHelp = {
+    name: {
+      title: 'Full Name Help',
+      text: 'Enter your full legal name as it appears on your ID. This field is required for identity verification.',
+    },
+    email: {
+      title: 'Email Help',
+      text: 'Enter a valid email address. We will send a confirmation link to this address.',
+    },
+    phone: {
+      title: 'Phone Help',
+      text: 'Enter your phone number including area code. International format is accepted.',
+    },
   }
 
-  const handleReset = () => {
-    setTriggered(false)
-    setTriggerCount(0)
+  const handleFocus = (field) => {
+    setDialogField(field)
+    // Simulate the dialog stealing focus after a brief moment
+    setTimeout(() => {
+      if (closeRef.current) closeRef.current.focus()
+    }, 100)
   }
 
-  const styles = {
-    container: {
-      background: 'var(--color-surface-raised)',
-      border: '2px solid var(--color-bad-border)',
-      borderRadius: '8px',
-      padding: '20px',
-      position: 'relative',
-    },
-    formGroup: {
-      marginBottom: '16px',
-    },
-    label: {
-      display: 'block',
-      marginBottom: '6px',
-      fontSize: '14px',
-      fontWeight: '600',
-      color: 'var(--color-text)',
-    },
-    select: {
-      width: '100%',
-      padding: '10px',
-      background: 'var(--color-surface)',
-      border: triggered ? '2px solid #ef4444' : '2px solid var(--color-border)',
-      borderRadius: '6px',
-      color: 'var(--color-text)',
-      fontSize: '14px',
-      fontFamily: 'var(--font-sans)',
-      cursor: 'pointer',
-    },
-    alert: {
-      marginTop: '12px',
-      padding: '16px',
-      background: 'rgba(239, 68, 68, 0.15)',
-      border: '2px solid #ef4444',
-      borderRadius: '8px',
-      fontSize: '14px',
-      color: '#fca5a5',
-      animation: 'onfocus-shake 0.3s ease',
-    },
-    alertTitle: {
-      fontWeight: '700',
-      fontSize: '15px',
-      color: '#f87171',
-      marginBottom: '8px',
-      display: 'flex',
-      alignItems: 'center',
-      gap: '8px',
-    },
-    counter: {
-      display: 'inline-block',
-      background: '#ef4444',
-      color: '#fff',
-      fontSize: '12px',
-      fontWeight: '700',
-      padding: '2px 8px',
-      borderRadius: '10px',
-    },
-    resetBtn: {
-      marginTop: '12px',
-      padding: '8px 16px',
-      background: 'var(--color-surface)',
-      border: '1px solid var(--color-border)',
-      borderRadius: '6px',
-      color: 'var(--color-text-muted)',
-      fontSize: '13px',
-      cursor: 'pointer',
-    },
-    warning: {
-      marginTop: '16px',
-      padding: '12px',
-      background: 'rgba(239, 68, 68, 0.1)',
-      border: '1px solid rgba(239, 68, 68, 0.3)',
-      borderRadius: '6px',
-      fontSize: '13px',
-      color: '#f87171',
-    },
+  const closeDialog = () => {
+    setDialogField(null)
+  }
+
+  const inputStyle = {
+    width: '100%',
+    padding: '10px',
+    background: 'var(--color-surface)',
+    border: '2px solid var(--color-border)',
+    borderRadius: '6px',
+    color: 'var(--color-text)',
+    fontSize: '14px',
+    fontFamily: 'var(--font-sans)',
   }
 
   return (
-    <div style={styles.container} role="presentation">
-      <style>{`
-        @keyframes onfocus-shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-4px); }
-          75% { transform: translateX(4px); }
-        }
-      `}</style>
+    <div
+      style={{
+        background: 'var(--color-surface-raised)',
+        border: '2px solid var(--color-bad-border)',
+        borderRadius: '8px',
+        padding: '20px',
+        position: 'relative',
+        minHeight: '320px',
+      }}
+      role="presentation"
+    >
+      <p
+        style={{
+          fontSize: '12px',
+          color: 'var(--color-text-muted)',
+          marginBottom: '16px',
+          lineHeight: '1.5',
+        }}
+      >
+        Try tabbing through these fields. A help dialog steals focus each time.
+      </p>
+
       <form>
-        <div style={styles.formGroup}>
-          <label htmlFor="bad-country" style={styles.label}>
-            Country
-          </label>
-          <select
-            id="bad-country"
-            onFocus={handleFocus}
-            className="onfocus-select"
-            style={styles.select}
+        <div style={{ marginBottom: '16px' }}>
+          <label
+            htmlFor="bad-name"
+            style={{
+              display: 'block',
+              marginBottom: '6px',
+              fontSize: '14px',
+              fontWeight: '600',
+              color: 'var(--color-text)',
+            }}
           >
-            <option value="">Select a country</option>
-            <option value="usa">United States</option>
-            <option value="canada">Canada</option>
-            <option value="uk">United Kingdom</option>
-          </select>
-          <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '4px' }}>
-            Tab to the dropdown and see what happens.
-          </p>
+            Full Name
+          </label>
+          <input
+            id="bad-name"
+            type="text"
+            placeholder="Enter full name"
+            onFocus={() => handleFocus('name')}
+            className="onfocus-input"
+            style={inputStyle}
+          />
         </div>
 
-        {triggered && (
-          <div style={styles.alert} role="status" aria-live="polite" key={triggerCount}>
-            <div style={styles.alertTitle}>
-              <span aria-hidden="true">⚠</span>
-              Context change triggered on focus!
-              <span style={styles.counter}>{triggerCount}×</span>
-            </div>
-            <p style={{ marginBottom: '8px', lineHeight: '1.5' }}>
-              A real implementation might open a modal, redirect to another page, or
-              auto-submit a form here — all triggered just by the field receiving focus.
-              The user didn't select anything or press Enter. Just tabbing into the field
-              caused this disruption.
-            </p>
-            <p style={{ fontSize: '13px', color: 'var(--color-text-muted)', lineHeight: '1.5' }}>
-              Try tabbing away and back — notice it fires every time the field gets focus,
-              making the form unpredictable for keyboard users.
-            </p>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="onfocus-btn"
-              style={styles.resetBtn}
-            >
-              Reset demo
-            </button>
-          </div>
-        )}
+        <div style={{ marginBottom: '16px' }}>
+          <label
+            htmlFor="bad-email"
+            style={{
+              display: 'block',
+              marginBottom: '6px',
+              fontSize: '14px',
+              fontWeight: '600',
+              color: 'var(--color-text)',
+            }}
+          >
+            Email
+          </label>
+          <input
+            id="bad-email"
+            type="email"
+            placeholder="Enter email"
+            onFocus={() => handleFocus('email')}
+            className="onfocus-input"
+            style={inputStyle}
+          />
+        </div>
 
-        <div style={styles.warning}>
-          ✕ <strong>Unpredictable behavior:</strong> This dropdown fires an action on
-          focus. In a real app this could open a modal, navigate away, or submit data —
-          all without the user doing anything except tabbing through the form.
+        <div style={{ marginBottom: '16px' }}>
+          <label
+            htmlFor="bad-phone"
+            style={{
+              display: 'block',
+              marginBottom: '6px',
+              fontSize: '14px',
+              fontWeight: '600',
+              color: 'var(--color-text)',
+            }}
+          >
+            Phone
+          </label>
+          <input
+            id="bad-phone"
+            type="tel"
+            placeholder="Enter phone number"
+            onFocus={() => handleFocus('phone')}
+            className="onfocus-input"
+            style={inputStyle}
+          />
         </div>
       </form>
+
+      {/* Help dialog that appears on focus and steals keyboard focus */}
+      {dialogField && (
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            background: 'var(--color-surface)',
+            border: '2px solid #ef4444',
+            borderRadius: '10px',
+            padding: '20px',
+            width: '85%',
+            maxWidth: '300px',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+            zIndex: 10,
+          }}
+          role="dialog"
+          aria-labelledby="help-dialog-title"
+        >
+          <div
+            id="help-dialog-title"
+            style={{
+              fontWeight: '700',
+              fontSize: '15px',
+              color: '#f87171',
+              marginBottom: '10px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+            }}
+          >
+            <span aria-hidden="true">?</span>
+            {fieldHelp[dialogField].title}
+          </div>
+          <p
+            style={{
+              fontSize: '13px',
+              color: 'var(--color-text-muted)',
+              lineHeight: '1.6',
+              marginBottom: '16px',
+            }}
+          >
+            {fieldHelp[dialogField].text}
+          </p>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={closeDialog}
+            className="onfocus-btn"
+            style={{
+              padding: '8px 16px',
+              background: 'rgba(239, 68, 68, 0.15)',
+              border: '1px solid rgba(239, 68, 68, 0.4)',
+              borderRadius: '6px',
+              color: '#f87171',
+              fontSize: '13px',
+              fontWeight: '600',
+              cursor: 'pointer',
+              width: '100%',
+            }}
+          >
+            Close help
+          </button>
+        </div>
+      )}
+
+      <div
+        style={{
+          marginTop: '8px',
+          padding: '12px',
+          background: 'rgba(239, 68, 68, 0.1)',
+          border: '1px solid rgba(239, 68, 68, 0.3)',
+          borderRadius: '6px',
+          fontSize: '13px',
+          color: '#f87171',
+        }}
+      >
+        ✕ <strong>Focus triggers a dialog:</strong> Every time a field receives focus,
+        a help dialog opens and steals keyboard focus. A keyboard user can never
+        reach the input — they are trapped closing dialogs.
+      </div>
     </div>
   )
 }
@@ -380,27 +455,29 @@ export default function OnFocus() {
   ]
 
   const goodCode = `<form>
-  <label htmlFor="country">Country</label>
-  <select id="country" onChange={handleChange}>
-    <option>Select a country</option>
-    <option>United States</option>
-    <option>Canada</option>
-  </select>
+  <label for="name">Full Name</label>
+  <input id="name" type="text"
+    aria-describedby="name-help" />
+  <p id="name-help">
+    Enter your full legal name as on your ID.
+  </p>
 </form>
 
-// Event fires on user action (onChange), not on focus
-const handleChange = (e) => {
-  // Handle the selection
-}`
+<!-- Help text is always visible via aria-describedby.
+     No dialogs, no focus traps. -->`
 
-  const badCode = `<select onFocus={() => openModal()}>
-  <option>Select a country</option>
-</select>
+  const badCode = `<input id="name" type="text"
+  onfocus="openHelpDialog('name')" />
 
-// WRONG: Opening a modal on focus is unexpected
-const openModal = () => {
-  setShowModal(true)
-}`
+<script>
+function openHelpDialog(field) {
+  // Opens a dialog EVERY time the field
+  // receives focus — stealing keyboard focus
+  // away from the input the user was trying
+  // to reach.
+  dialog.showModal();
+}
+</script>`
 
   return (
     <>
