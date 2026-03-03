@@ -276,20 +276,31 @@ function BadExample() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [answer, setAnswer] = useState('')
-  const [showError, setShowError] = useState(false)
+  const [blocked, setBlocked] = useState(false)
   const [authenticated, setAuthenticated] = useState(false)
 
+  // Block paste via clipboard event
   const handlePaste = (e) => {
     e.preventDefault()
-    setShowError(true)
+    setBlocked(true)
+  }
+
+  // Block autofill/password managers: reject any change that adds more than
+  // 1 character at a time (typed input = 1 char, autofill = entire string)
+  const guardedChange = (prev, setter) => (e) => {
+    const next = e.target.value
+    if (next.length - prev.length > 1) {
+      setBlocked(true)
+      setter('')
+      return
+    }
+    setter(next)
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
     if (username && password && answer === 'Elephant') {
       setAuthenticated(true)
-    } else {
-      setShowError(true)
     }
   }
 
@@ -297,7 +308,7 @@ function BadExample() {
     setUsername('')
     setPassword('')
     setAnswer('')
-    setShowError(false)
+    setBlocked(false)
     setAuthenticated(false)
   }
 
@@ -353,8 +364,9 @@ function BadExample() {
           padding: '20px',
         }}
       >
-        {showError && (
+        {blocked && (
           <div
+            role="alert"
             style={{
               background: 'rgba(239, 68, 68, 0.1)',
               border: '2px solid #f87171',
@@ -365,7 +377,7 @@ function BadExample() {
               fontSize: '13px',
             }}
           >
-            {answer !== 'Elephant' ? 'Incorrect answer to security question' : 'Pasting is not allowed'}
+            Pasting and autofill are not allowed. Please type your credentials manually.
           </div>
         )}
 
@@ -387,7 +399,8 @@ function BadExample() {
               id="bad-username"
               type="text"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={guardedChange(username, setUsername)}
+              onPaste={handlePaste}
               autoComplete="off"
               style={{
                 width: '100%',
@@ -419,7 +432,7 @@ function BadExample() {
               id="bad-password"
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={guardedChange(password, setPassword)}
               onPaste={handlePaste}
               autoComplete="off"
               style={{
@@ -440,7 +453,7 @@ function BadExample() {
                 marginTop: '4px',
               }}
             >
-              Pasting is not allowed
+              Pasting and autofill are blocked
             </p>
           </div>
 
