@@ -1,103 +1,108 @@
-import { useRef, useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import ExamplePair from '../../components/ExamplePair'
 
-// Reusable audio player for screen reader demos
-function AudioDemo({ src, label, isCorrect }) {
-  const audioRef = useRef(null)
-  const [playing, setPlaying] = useState(false)
+function SpeakButton({ text, lang }) {
+  const [speaking, setSpeaking] = useState(false)
+  const [ready, setReady] = useState(false)
+  const resumeTimer = useRef(null)
 
-  const toggle = () => {
-    const audio = audioRef.current
-    if (!audio) return
-    if (playing) {
-      audio.pause()
-      audio.currentTime = 0
-      setPlaying(false)
-    } else {
-      audio.play()
-      setPlaying(true)
+  useEffect(() => {
+    const check = () => {
+      if (window.speechSynthesis.getVoices().length > 0) setReady(true)
     }
+    check()
+    window.speechSynthesis.addEventListener('voiceschanged', check)
+    return () => {
+      window.speechSynthesis.removeEventListener('voiceschanged', check)
+      window.speechSynthesis.cancel()
+      clearInterval(resumeTimer.current)
+    }
+  }, [])
+
+  const handleSpeak = () => {
+    const synth = window.speechSynthesis
+    synth.cancel()
+    clearInterval(resumeTimer.current)
+
+    const voices = synth.getVoices()
+    const voice = voices.find((v) => v.lang.startsWith(lang))
+
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = lang
+    utterance.rate = 0.9
+    if (voice) utterance.voice = voice
+    utterance.onend = () => {
+      setSpeaking(false)
+      clearInterval(resumeTimer.current)
+    }
+    utterance.onerror = () => {
+      setSpeaking(false)
+      clearInterval(resumeTimer.current)
+    }
+
+    setSpeaking(true)
+    synth.speak(utterance)
+
+    // Chrome bug workaround: it pauses after ~15s, so keep resuming
+    resumeTimer.current = setInterval(() => {
+      if (!synth.speaking) {
+        clearInterval(resumeTimer.current)
+        setSpeaking(false)
+      } else {
+        synth.pause()
+        synth.resume()
+      }
+    }, 5000)
   }
 
-  const handleEnded = () => setPlaying(false)
-
-  const accent = isCorrect
-    ? { color: '#4ade80', border: 'rgba(74,222,128,0.4)', bg: 'rgba(74,222,128,0.15)' }
-    : { color: '#f87171', border: 'rgba(248,113,113,0.4)', bg: 'rgba(248,113,113,0.15)' }
+  const handleStop = () => {
+    window.speechSynthesis.cancel()
+    clearInterval(resumeTimer.current)
+    setSpeaking(false)
+  }
 
   return (
-    <div
+    <button
+      className="langparts-btn"
+      onClick={speaking ? handleStop : handleSpeak}
+      disabled={!ready}
       style={{
-        background: '#0a0e1a',
-        border: '2px solid #2a3441',
-        borderRadius: '8px',
-        padding: '16px',
-        marginTop: '12px',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '6px',
+        padding: '8px 16px',
+        background: speaking ? '#555' : '#2d2d3f',
+        color: '#e0e0e0',
+        border: '1px solid #444',
+        borderRadius: '6px',
+        cursor: ready ? 'pointer' : 'not-allowed',
+        opacity: ready ? 1 : 0.5,
+        fontSize: '0.8rem',
+        fontFamily: 'var(--font-sans)',
       }}
+      aria-label={
+        speaking
+          ? 'Stop audio demo'
+          : `Play ${lang === 'es' ? 'Spanish' : 'English'} pronunciation demo`
+      }
     >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '8px',
-        }}
-      >
-        <span
-          style={{
-            fontSize: '11px',
-            color: '#94a3b8',
-            textTransform: 'uppercase',
-            letterSpacing: '0.5px',
-            fontWeight: '600',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-          }}
-        >
-          <span
-            style={{
-              display: 'inline-block',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              background: accent.color,
-            }}
-          />
-          Listen to screen reader
-        </span>
-        <button
-          className="langparts-btn"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '4px 12px',
-            background: playing ? accent.bg : 'transparent',
-            border: `1px solid ${accent.border}`,
-            borderRadius: '4px',
-            color: accent.color,
-            fontSize: '12px',
-            fontFamily: 'var(--font-sans)',
-            fontWeight: '600',
-            cursor: 'pointer',
-          }}
-          onClick={toggle}
-          aria-label={playing ? 'Stop audio demo' : `Play ${label} pronunciation demo`}
-        >
-          {playing ? '■ Stop' : '▶ Listen'}
-          <span style={{ fontSize: '11px', fontWeight: '400', color: '#94a3b8' }}>
-            ({label})
-          </span>
-        </button>
-      </div>
-      <audio ref={audioRef} src={src} preload="metadata" onEnded={handleEnded} />
-    </div>
+      {speaking ? '⏹ Stop' : '▶ Listen'}
+      <span style={{ color: '#a3a3a3', fontSize: '0.7rem' }}>
+        ({lang === 'es' ? 'Spanish voice' : 'English voice'})
+      </span>
+    </button>
   )
 }
 
-// Good example: Multilingual content with lang attributes
-function GoodExample() {
+// Shared demo component — matches Rutgers version structure
+function LanguagePartsDemo({ hasLangAttr }) {
+  const spanishText =
+    'Bienvenidos a nuestro sitio web. Estamos muy contentos de que estés aquí. Nuestro objetivo es ofrecer información clara y accesible para todos los visitantes. Si necesitas ayuda, no dudes en contactarnos.'
+
+  const borderColor = hasLangAttr ? 'var(--color-good-border)' : 'var(--color-bad-border)'
+  const bgColor = hasLangAttr ? 'var(--color-good-bg)' : 'var(--color-bad-bg)'
+  const badgeColor = hasLangAttr ? '#0f7b3f' : '#b71c1c'
+
   return (
     <>
       <style>{`
@@ -107,133 +112,66 @@ function GoodExample() {
         }
       `}</style>
       <div>
+        {/* Spanish text block */}
         <div
           style={{
-            background: 'var(--color-surface-raised)',
-            border: '2px solid var(--color-good-border)',
-            borderRadius: '8px',
-            padding: '20px',
-            marginBottom: '16px',
+            background: bgColor,
+            border: `1px solid ${borderColor}`,
+            borderRadius: '6px',
+            padding: '14px 18px',
+            fontSize: '0.95rem',
+            lineHeight: '1.7',
+            color: 'var(--color-text)',
+          }}
+        >
+          {hasLangAttr ? (
+            <p lang="es" style={{ margin: 0 }}>{spanishText}</p>
+          ) : (
+            <p style={{ margin: 0 }}>{spanishText}</p>
+          )}
+        </div>
+
+        {/* Badge */}
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            marginTop: '10px',
+            padding: '3px 10px',
+            background: badgeColor,
+            color: '#fff',
+            borderRadius: '12px',
+            fontSize: '0.7rem',
+            fontWeight: 700,
+            letterSpacing: '0.04em',
+          }}
+        >
+          {hasLangAttr ? 'lang="es"' : 'no lang attr'}
+        </div>
+
+        {/* Screen reader audio section */}
+        <div
+          style={{
+            marginTop: '16px',
+            padding: '12px 16px',
+            background: '#1e1e2e',
+            borderRadius: '6px',
           }}
         >
           <div
             style={{
-              background: '#1a1f2e',
-              border: '1px solid #2a3441',
-              borderRadius: '6px',
-              padding: '14px',
-              fontSize: '13px',
-              fontFamily: 'var(--font-mono)',
-              marginBottom: '16px',
-              color: '#cbd5e1',
-              overflow: 'auto',
-              maxHeight: '120px',
+              color: '#a3a3a3',
+              marginBottom: '8px',
+              fontSize: '0.7rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
+              fontFamily: 'var(--font-sans)',
             }}
           >
-            &lt;p&gt;An Estonian friend greeted me: &lt;span{' '}
-            <span style={{ color: '#4ade80' }}>lang="et"</span>&gt;"Kas sa räägid inglise
-            keelt?"&lt;/span&gt;&lt;/p&gt;
+            Listen to screen reader
           </div>
-          <p style={{ color: 'var(--color-text)', lineHeight: '1.8', marginBottom: '16px' }}>
-            An Estonian friend greeted me:{' '}
-            <span style={{ fontStyle: 'italic', color: '#a78bfa' }} lang="et">
-              "Kas sa räägid inglise keelt?"
-            </span>
-          </p>
-          <p style={{ color: 'var(--color-text)', lineHeight: '1.8', fontSize: '13px' }}>
-            <strong>Translation:</strong> "Do you speak English?"
-          </p>
+          <SpeakButton text={spanishText} lang={hasLangAttr ? 'es' : 'en'} />
         </div>
-
-        <AudioDemo
-          src="/audio/lang-parts-good.mp3"
-          label="Switches to Estonian voice"
-          isCorrect={true}
-        />
-
-        <p
-          style={{
-            fontSize: '12px',
-            color: '#94a3b8',
-            marginTop: '12px',
-            lineHeight: '1.6',
-          }}
-        >
-          ✓ The span with lang="et" signals the screen reader to switch to Estonian
-          pronunciation. Users hear the Estonian phrase with correct pronunciation and
-          emphasis, making the content clear.
-        </p>
-      </div>
-    </>
-  )
-}
-
-// Bad example: Same content without lang attributes
-function BadExample() {
-  return (
-    <>
-      <style>{`
-        .langparts-btn:focus-visible {
-          outline: 2px solid #38bdf8;
-          outline-offset: 2px;
-        }
-      `}</style>
-      <div role="presentation">
-        <div
-          style={{
-            background: 'var(--color-surface-raised)',
-            border: '2px solid var(--color-bad-border)',
-            borderRadius: '8px',
-            padding: '20px',
-            marginBottom: '16px',
-          }}
-        >
-          <div
-            style={{
-              background: '#1a1f2e',
-              border: '1px solid #2a3441',
-              borderRadius: '6px',
-              padding: '14px',
-              fontSize: '13px',
-              fontFamily: 'var(--font-mono)',
-              marginBottom: '16px',
-              color: '#cbd5e1',
-              overflow: 'auto',
-              maxHeight: '120px',
-            }}
-          >
-            &lt;p&gt;An Estonian friend greeted me: &lt;span&gt;"Kas sa räägid inglise
-            keelt?"&lt;/span&gt;&lt;/p&gt;
-          </div>
-          <p style={{ color: 'var(--color-text)', lineHeight: '1.8', marginBottom: '16px' }}>
-            An Estonian friend greeted me:{' '}
-            <span style={{ fontStyle: 'italic', color: '#a78bfa' }}>
-              "Kas sa räägid inglise keelt?"
-            </span>
-          </p>
-          <p style={{ color: 'var(--color-text)', lineHeight: '1.8', fontSize: '13px' }}>
-            <strong>Translation:</strong> "Do you speak English?"
-          </p>
-        </div>
-
-        <AudioDemo
-          src="/audio/lang-parts-bad.mp3"
-          label="English voice throughout"
-          isCorrect={false}
-        />
-
-        <p
-          style={{
-            fontSize: '12px',
-            color: '#f87171',
-            marginTop: '12px',
-            lineHeight: '1.6',
-          }}
-        >
-          × Without the lang attribute, the screen reader applies English pronunciation
-          rules to Estonian text. The result is incomprehensible mispronunciations that
-          destroy the meaning and context of the foreign language passage.
-        </p>
       </div>
     </>
   )
@@ -241,123 +179,108 @@ function BadExample() {
 
 export default function LanguageOfParts() {
   const description =
-    'When a web page contains text in a different language, that text must be wrapped in an element with the appropriate lang attribute (e.g., lang="et" for Estonian). Without this, screen readers apply the wrong pronunciation rules, making foreign language content incomprehensible.'
+    'When content includes text in a different language, that text must be wrapped in an element with the appropriate lang attribute so screen readers can switch pronunciation rules. Without it, a screen reader applies the page\'s default language phonetics to foreign text, producing incomprehensible output. This applies to any inline phrase, quote, or proper noun in a different language.'
 
   const whyItMatters = (
     <div style={{ lineHeight: '1.8' }}>
       <p style={{ marginBottom: '16px' }}>
-        Multilingual content is everywhere: academic papers cite sources in multiple
-        languages, travel websites feature quotes in local languages, legal documents
-        reference international agreements, product pages show customer testimonials in
-        different languages. When these language switches aren't marked up, screen
-        readers butcher the pronunciation, destroying meaning and context.
+        Screen readers rely on the <code>lang</code> attribute to load the correct pronunciation
+        engine for each language. When a screen reader encounters <code>lang="es"</code>, it
+        switches to a Spanish voice profile — adjusting phonemes, cadence, and stress patterns.
+        Without this attribute, the screen reader applies English pronunciation rules to Spanish
+        words, producing garbled, incomprehensible output.
       </p>
 
       <p style={{ marginBottom: '16px' }}>
-        Imagine a screen reader user reading a travel article about Paris. The page is
-        in English, but includes a famous French quote. Without the <code>lang="fr"</code>{' '}
-        attribute, the screen reader applies English pronunciation rules to French words.
-        "Merci" becomes "mer-see" instead of "mare-see," and nasal vowels are
-        completely lost. The user hears garbled sounds instead of the elegant phrase.
+        This isn't a minor inconvenience. For a blind user navigating a multilingual page,
+        hearing their native language mangled by an English pronunciation engine is the auditory
+        equivalent of seeing text rendered in the wrong character set — it becomes unrecognizable
+        noise instead of meaningful content.
       </p>
 
       <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
-        Why This Matters for Comprehension
+        Real-World Impact
       </h3>
       <p style={{ marginBottom: '16px' }}>
-        Mispronounced foreign words can completely change meaning or make sentences
-        unintelligible. Consider this sentence: "I visited the town of 'Łódź' in Poland."
-        Without the <code>lang="pl"</code> attribute on "Łódź," an English screen reader
-        cannot pronounce the Polish letter "Ł" correctly. The user hears a breakdown
-        sound or a mishandled character instead of a proper place name.
+        Consider an international university website. Course descriptions include names and
+        phrases in French, Mandarin, and Arabic. A blind student using JAWS or NVDA hears
+        the French department name "Département des Sciences" read with American English
+        phonetics — making it unrecognizable. With <code>lang="fr"</code> on the wrapping
+        element, the screen reader loads a French voice and pronounces it correctly.
       </p>
 
       <p style={{ marginBottom: '16px' }}>
-        In academic contexts, this is particularly serious. A student reading a paper
-        about Vietnamese linguistics needs to hear Vietnamese words pronounced correctly
-        to understand the linguistic concepts being discussed. English pronunciation
-        rules applied to Vietnamese tones would make the entire discussion confusing.
+        Government websites in multilingual countries like Canada, Switzerland, or India
+        frequently mix languages. Legal disclaimers in French, community information in
+        Punjabi, or official forms in Welsh all require proper <code>lang</code> attributes
+        for screen reader users to access the content meaningfully.
+      </p>
+
+      <p style={{ marginBottom: '16px' }}>
+        E-commerce sites selling international products often include product names, descriptions,
+        or customer reviews in other languages. A review written in Japanese within an English
+        product page needs <code>lang="ja"</code> so screen readers can switch to a Japanese
+        voice engine — otherwise the text is skipped or read as nonsense.
       </p>
 
       <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
-        Common Use Cases
-      </h3>
-      <ul
-        style={{
-          marginBottom: '16px',
-          marginLeft: '20px',
-          listStyle: 'disc',
-        }}
-      >
-        <li style={{ marginBottom: '8px' }}>
-          <strong>Foreign language quotes:</strong> Proper attribution and tone matter.
-          Mark with appropriate lang code.
-        </li>
-        <li style={{ marginBottom: '8px' }}>
-          <strong>Proper names:</strong> City names, personal names, brand names in
-          other languages need correct pronunciation. Mark <code>lang="ja"</code> for
-          Japanese names, etc.
-        </li>
-        <li style={{ marginBottom: '8px' }}>
-          <strong>Technical terms from other languages:</strong> Many fields use
-          terminology from other languages (e.g., "gestalt" in English psychology). Mark
-          these appropriately.
-        </li>
-        <li style={{ marginBottom: '8px' }}>
-          <strong>Code snippets in documentation:</strong> Comments or strings in code
-          that are in non-English languages should be marked.
-        </li>
-        <li>
-          <strong>Multilingual URLs or email addresses:</strong> If you spell out an
-          internationalized domain name or email, mark the parts appropriately.
-        </li>
-      </ul>
-
-      <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
-        Implementation Guide
+        How Screen Reader Voice Switching Works
       </h3>
       <p style={{ marginBottom: '16px' }}>
-        Use ISO 639-1 language codes (2-letter) or ISO 639-1 with region codes
-        (e.g., "en-US", "pt-BR"). Wrap the foreign-language content in a span, em, or
-        other inline element with the lang attribute:
+        Modern screen readers like NVDA, JAWS, and VoiceOver maintain multiple voice
+        profiles. Each profile contains pronunciation rules specific to a language —
+        vowel sounds, consonant clusters, intonation patterns, and stress placement.
+        When the screen reader encounters a <code>lang</code> attribute, it dynamically
+        swaps the active voice profile for that section of content, then switches back
+        when the element ends.
       </p>
 
-      <div
-        style={{
-          background: 'var(--color-surface-raised)',
-          border: '1px solid var(--color-border)',
-          borderRadius: '6px',
-          padding: '12px',
-          fontSize: '12px',
-          fontFamily: 'var(--font-mono)',
-          marginBottom: '16px',
-          overflow: 'auto',
-        }}
-      >
-        <code style={{ background: 'none', padding: 0, border: 'none' }}>
-          &lt;p&gt;As the Japanese proverb says,{' '}
-          <span style={{ color: '#4ade80' }}>&lt;span lang="ja"&gt;</span>
-          "Nana korobi ya oki"<span style={{ color: '#4ade80' }}>&lt;/span&gt;</span>,
-          which means "Fall seven times, stand up eight."&lt;/p&gt;
-        </code>
-      </div>
-
       <p style={{ marginBottom: '16px' }}>
-        This tells screen readers to switch to Japanese pronunciation for that phrase,
-        then back to English for the explanation. The result is natural, intelligible
-        content that properly honors the source language.
+        This switching happens at the element boundary. A <code>&lt;span lang="es"&gt;</code>
+        triggers the switch for everything inside that span. A <code>&lt;blockquote lang="de"&gt;</code>
+        triggers it for the entire quote. The key point: the <code>lang</code> attribute
+        can go on any HTML element — <code>span</code>, <code>p</code>, <code>div</code>,
+        <code>blockquote</code>, <code>td</code>, or any other tag that wraps the
+        foreign-language content.
       </p>
 
       <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
-        Relationship to 3.1.1 (Language of Page)
+        Common Mistakes
+      </h3>
+      <p style={{ marginBottom: '16px' }}>
+        <strong>Only marking the page language:</strong> Setting <code>lang="en"</code> on the
+        <code>&lt;html&gt;</code> element (SC 3.1.1) is necessary but not sufficient. If your
+        page contains content in other languages, each section needs its own <code>lang</code>
+        attribute. The page-level attribute sets the default; part-level attributes override it
+        for specific sections.
+      </p>
+
+      <p style={{ marginBottom: '16px' }}>
+        <strong>Using the wrong language code:</strong> Language codes follow BCP 47 (based
+        on ISO 639). Spanish is <code>es</code>, not <code>sp</code>. Chinese simplified is
+        <code>zh-Hans</code>, not <code>cn</code>. Japanese is <code>ja</code>, not
+        <code>jp</code>. Using incorrect codes means the screen reader can't find the right
+        voice profile.
+      </p>
+
+      <p style={{ marginBottom: '16px' }}>
+        <strong>Skipping proper nouns and short phrases:</strong> Even a single foreign word
+        benefits from a <code>lang</code> attribute. A restaurant name like "Chez Marie"
+        on an English page should be wrapped in <code>&lt;span lang="fr"&gt;</code> so
+        the screen reader pronounces the "ch" as "sh" rather than "ch" as in "cheese."
+      </p>
+
+      <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
+        Implementation
       </h3>
       <p>
-        Criterion 3.1.1 requires the <code>lang</code> attribute on the <code>html</code>{' '}
-        element to declare the page's primary language. Criterion 3.1.2 extends this:
-        when you switch languages mid-page, you must mark those changes. Together, they
-        ensure screen readers always know which pronunciation rules to apply, creating
-        an accessible experience for all users regardless of their language
-        configuration.
+        The fix is lightweight — wrap the foreign-language text in any HTML element with the
+        correct <code>lang</code> attribute. For inline text, <code>&lt;span&gt;</code> works
+        well. For block content, use the natural block element (<code>p</code>, <code>blockquote</code>,
+        <code>div</code>). The browser and screen reader handle the rest. CSS also responds
+        to language attributes via the <code>:lang()</code> pseudo-class, allowing you to
+        adjust typography — for example, using a different font for CJK characters or adjusting
+        line-height for Arabic script.
       </p>
     </div>
   )
@@ -380,34 +303,38 @@ export default function LanguageOfParts() {
     },
   ]
 
-  const goodCode = `<p>
-  An Estonian friend greeted me:
-  <span lang="et">
-    "Kas sa räägid inglise keelt?"
-  </span>
+  const goodCode = `<p lang="es">
+  Bienvenidos a nuestro sitio web.
+  Estamos muy contentos de que estés aquí...
 </p>`
 
   const badCode = `<p>
-  An Estonian friend greeted me:
-  <span>
-    "Kas sa räägid inglise keelt?"
-  </span>
+  Bienvenidos a nuestro sitio web.
+  Estamos muy contentos de que estés aquí...
 </p>`
 
   return (
     <ExamplePair
       criterion="3.1.2"
-        testing="partial"
+      testing="partial"
       level="AA"
       title="Language of Parts"
       principle="Understandable"
       description={description}
-      goodExample={<GoodExample />}
-      badExample={<BadExample />}
+      goodExample={<LanguagePartsDemo hasLangAttr />}
+      badExample={<LanguagePartsDemo hasLangAttr={false} />}
       goodCode={goodCode}
       badCode={badCode}
       whyItMatters={whyItMatters}
       techniques={techniques}
+      relatedCriteria={[
+        {
+          criterion: '3.1.1',
+          path: '/understandable/language-of-page',
+          label: 'Language of Page',
+          reason: 'Establishes page-level language context',
+        },
+      ]}
     />
   )
 }

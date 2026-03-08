@@ -131,7 +131,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: `2px solid ${error ? '#f87171' : 'var(--color-border)'}`,
+                border: `2px solid ${error ? '#f87171' : 'var(--color-input-border)'}`,
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -289,7 +289,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: `2px solid ${error ? '#f87171' : 'var(--color-border)'}`,
+                border: `2px solid ${error ? '#f87171' : 'var(--color-input-border)'}`,
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -477,6 +477,20 @@ export default function ErrorSuggestion() {
       badCode={badCode}
       whyItMatters={whyItMatters}
       techniques={techniques}
+      relatedCriteria={[
+        {
+          criterion: '3.3.1',
+          path: '/understandable/error-identification',
+          label: 'Error Identification',
+          reason: 'Identify then suggest correction',
+        },
+        {
+          criterion: '3.3.4',
+          path: '/understandable/error-prevention',
+          label: 'Error Prevention',
+          reason: 'Prevent errors in sensitive forms',
+        },
+      ]}
     />
   )
 }

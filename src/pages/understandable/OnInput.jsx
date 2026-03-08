@@ -27,7 +27,7 @@ function GoodExample() {
       width: '100%',
       padding: '10px',
       background: 'var(--color-surface)',
-      border: '2px solid var(--color-border)',
+      border: '2px solid var(--color-input-border)',
       borderRadius: '6px',
       color: 'var(--color-text)',
       fontSize: '14px',
@@ -180,7 +180,7 @@ function BadExample() {
       width: '100%',
       padding: '10px',
       background: 'var(--color-surface)',
-      border: '2px solid var(--color-border)',
+      border: '2px solid var(--color-input-border)',
       borderRadius: '6px',
       color: 'var(--color-text)',
       fontSize: '14px',
@@ -424,6 +424,14 @@ const submitForm = (country) => {
         badCode={badCode}
         whyItMatters={whyItMatters}
         techniques={techniques}
+        relatedCriteria={[
+          {
+            criterion: '3.2.1',
+            path: '/understandable/on-focus',
+            label: 'On Focus',
+            reason: 'Both address context changes',
+          },
+        ]}
       />
     </>
   )

@@ -1,394 +1,268 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import ExamplePair from '../../components/ExamplePair'
-import PageSwitcher from '../../components/PageSwitcher'
 
-// Chat icon
-function ChatIcon() {
+// Icons
+function PhoneIcon() {
   return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 4l8-2 8 2v8l-8 2-8-2V4z" />
-      <path d="M10 9v2M10 13v2" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
     </svg>
   )
 }
 
-// Good example: Help widget in same position on all pages
-function GoodExample() {
-  const [chatOpen, setChatOpen] = useState(false)
+function EmailIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M22 7l-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7" />
+    </svg>
+  )
+}
 
-  useEffect(() => {
-    if (!chatOpen) return
-    const handler = (e) => {
-      if (e.key === 'Escape') setChatOpen(false)
-    }
-    document.addEventListener('keydown', handler)
-    return () => document.removeEventListener('keydown', handler)
-  }, [chatOpen])
+function ChatIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+    </svg>
+  )
+}
 
-  const styles = {
-    container: {
-      background: 'var(--color-surface-raised)',
-      border: '2px solid var(--color-good-border)',
-      borderRadius: '8px',
-      overflow: 'hidden',
-      position: 'relative',
-      minHeight: '280px',
-    },
-    pageContent: {
-      padding: '20px',
-      minHeight: '200px',
-    },
-    pageTitle: {
-      fontSize: '16px',
-      fontWeight: '600',
-      color: 'var(--color-text)',
-      marginBottom: '8px',
-    },
-    pageText: {
-      fontSize: '13px',
-      color: 'var(--color-text-muted)',
-      lineHeight: '1.6',
-    },
-    helpButton: {
-      position: 'absolute',
-      bottom: '20px',
-      right: '20px',
-      width: '50px',
-      height: '50px',
-      borderRadius: '50%',
-      background: 'var(--color-primary)',
-      border: 'none',
-      color: '#fff',
-      cursor: 'pointer',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      boxShadow: '0 4px 12px rgba(56, 189, 248, 0.3)',
-      transition: 'all 150ms ease',
-      fontSize: '12px',
-    },
-    helpButtonHover: {
-      background: 'var(--color-primary-hover)',
-      boxShadow: '0 6px 16px rgba(56, 189, 248, 0.4)',
-      transform: 'scale(1.05)',
-    },
-    helpLabel: {
-      position: 'absolute',
-      right: '70px',
-      bottom: '20px',
-      background: 'var(--color-surface)',
-      border: '1px solid var(--color-border)',
-      borderRadius: '6px',
-      padding: '8px 12px',
-      fontSize: '12px',
-      color: 'var(--color-text)',
-      whiteSpace: 'nowrap',
-      pointerEvents: 'none',
-    },
-    chatBox: {
-      position: 'absolute',
-      bottom: '80px',
-      right: '20px',
-      width: '300px',
-      background: 'var(--color-surface-overlay)',
-      border: '1px solid var(--color-border)',
-      borderRadius: '8px',
-      boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)',
-      zIndex: 100,
-    },
-    chatHeader: {
-      padding: '12px 16px',
-      background: 'var(--color-primary)',
-      color: '#fff',
-      borderRadius: '8px 8px 0 0',
-      fontSize: '13px',
-      fontWeight: '600',
-    },
-    chatContent: {
-      padding: '12px 16px',
-      fontSize: '12px',
-      color: 'var(--color-text)',
-      lineHeight: '1.5',
-    },
-    status: {
-      marginTop: '16px',
-      padding: '12px',
-      background: 'rgba(74, 222, 128, 0.1)',
-      border: '1px solid rgba(74, 222, 128, 0.3)',
-      borderRadius: '6px',
-      fontSize: '13px',
-      color: '#4ade80',
-    },
-  }
+function FaqIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  )
+}
 
-  const pageData = [
-    {
-      id: 'page1',
-      label: 'Pricing',
-      title: 'Pricing Plans',
-      description: 'Compare our pricing plans. Need help? Look for the blue chat button in the bottom-right corner.',
-    },
-    {
-      id: 'page2',
-      label: 'Features',
-      title: 'Features Overview',
-      description: 'Explore our features. Help is available in the same location on this page.',
-    },
-    {
-      id: 'page3',
-      label: 'Docs',
-      title: 'Documentation',
-      description: 'Read our documentation. The help button is still in the bottom-right corner.',
-    },
-  ]
-
-  const tabsData = pageData.map((page) => ({
-    id: page.id,
-    label: page.label,
-    content: (
-      <div style={styles.pageContent}>
-        <h3 style={styles.pageTitle}>{page.title}</h3>
-        <p style={styles.pageText}>{page.description}</p>
-      </div>
-    ),
-  }))
+// Help bar component — renders a row of help links
+function HelpBar({ items, color }) {
+  const borderColor = color === 'good' ? 'var(--color-good-border)' : 'var(--color-bad-border)'
 
   return (
-    <div style={styles.container}>
-      <PageSwitcher label="Page simulator" pages={tabsData} />
+    <div
+      style={{
+        display: 'flex',
+        gap: '4px',
+        padding: '10px 14px',
+        background: '#0f1520',
+        borderTop: `1px solid ${borderColor}`,
+        flexWrap: 'wrap',
+      }}
+    >
+      {items.map((item, i) => (
+        <span
+          key={i}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '5px',
+            padding: '5px 10px',
+            fontSize: '11px',
+            color: '#94a3b8',
+            background: '#1a2332',
+            borderRadius: '4px',
+            border: '1px solid #2a3441',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {item.icon}
+          {item.label}
+        </span>
+      ))}
+    </div>
+  )
+}
 
-      <button
-        className="consistenthelp-btn"
-        style={styles.helpButton}
-        onClick={() => setChatOpen(!chatOpen)}
-        onMouseEnter={(e) => Object.assign(e.target.style, styles.helpButtonHover)}
-        onMouseLeave={(e) => {
-          e.target.style.background = 'var(--color-primary)'
-          e.target.style.boxShadow = '0 4px 12px rgba(56, 189, 248, 0.3)'
-          e.target.style.transform = 'scale(1)'
+// Simulated page with content + help bar
+function SimPage({ title, text, helpItems, color }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <div style={{ padding: '16px', flex: 1 }}>
+        <h4 style={{ fontSize: '14px', fontWeight: '600', color: 'var(--color-text)', marginBottom: '6px' }}>
+          {title}
+        </h4>
+        <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', lineHeight: '1.5', margin: 0 }}>
+          {text}
+        </p>
+      </div>
+      <HelpBar items={helpItems} color={color} />
+    </div>
+  )
+}
+
+// Consistent order across all pages
+const goodHelpItems = [
+  { icon: <PhoneIcon />, label: '1-800-555-0199' },
+  { icon: <EmailIcon />, label: 'support@example.com' },
+  { icon: <ChatIcon />, label: 'Live Chat' },
+  { icon: <FaqIcon />, label: 'FAQ' },
+]
+
+// Good example: Help mechanisms in the same order on every page
+function GoodExample() {
+  const [activePage, setActivePage] = useState('home')
+
+  const pages = {
+    home: { title: 'Home', text: 'Welcome to our service. Browse products, manage your account, or get help below.' },
+    products: { title: 'Products', text: 'View our full product catalog. Need assistance choosing? Help is below.' },
+    account: { title: 'My Account', text: 'Manage your profile and billing details. Support options are below.' },
+  }
+
+  const borderColor = 'var(--color-good-border)'
+
+  return (
+    <div
+      style={{
+        background: 'var(--color-surface-raised)',
+        border: `2px solid ${borderColor}`,
+        borderRadius: '8px',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Page tabs */}
+      <div style={{ display: 'flex', borderBottom: '1px solid var(--color-border)' }}>
+        {Object.entries(pages).map(([id, page]) => (
+          <button
+            key={id}
+            onClick={() => setActivePage(id)}
+            className="consistenthelp-btn"
+            style={{
+              flex: 1,
+              padding: '8px',
+              fontSize: '12px',
+              fontWeight: activePage === id ? '700' : '400',
+              fontFamily: 'var(--font-sans)',
+              color: activePage === id ? 'var(--color-text)' : 'var(--color-text-muted)',
+              background: activePage === id ? 'var(--color-surface)' : 'transparent',
+              border: 'none',
+              borderBottom: activePage === id ? '2px solid var(--color-primary)' : '2px solid transparent',
+              cursor: 'pointer',
+            }}
+          >
+            {page.title}
+          </button>
+        ))}
+      </div>
+
+      {/* Page content + help bar */}
+      <SimPage
+        title={pages[activePage].title}
+        text={pages[activePage].text}
+        helpItems={goodHelpItems}
+        color="good"
+      />
+
+      <div
+        style={{
+          padding: '10px 14px',
+          background: 'rgba(74, 222, 128, 0.08)',
+          borderTop: '1px solid rgba(74, 222, 128, 0.2)',
+          fontSize: '12px',
+          color: '#4ade80',
+          lineHeight: '1.5',
         }}
-        aria-label="Open chat help"
-        aria-expanded={chatOpen}
       >
-        <ChatIcon />
-      </button>
-
-      {!chatOpen && (
-        <div style={styles.helpLabel}>
-          Help available here
-        </div>
-      )}
-
-      {chatOpen && (
-        <div style={styles.chatBox}>
-          <div style={styles.chatHeader}>Support Chat</div>
-          <div style={styles.chatContent}>
-            How can we help? The blue chat button appears in the same position on every
-            page.
-          </div>
-        </div>
-      )}
-
-      <div style={styles.status}>
-        ✓ <strong>Consistent help placement:</strong> The help widget is in the
-        bottom-right corner on all three pages. Users always know where to find help.
+        ✓ Switch pages — Phone, Email, Chat, FAQ always appear in the same order.
       </div>
     </div>
   )
 }
 
-// Bad example: Help widget moves around
+// Bad example: Help mechanisms in a different order on each page
 function BadExample() {
-  const [currentPage, setCurrentPage] = useState('page1')
-  const [chatOpen, setChatOpen] = useState(false)
+  const [activePage, setActivePage] = useState('home')
 
-  useEffect(() => {
-    if (!chatOpen) return
-    const handler = (e) => {
-      if (e.key === 'Escape') setChatOpen(false)
-    }
-    document.addEventListener('keydown', handler)
-    return () => document.removeEventListener('keydown', handler)
-  }, [chatOpen])
-
-  const styles = {
-    container: {
-      background: 'var(--color-surface-raised)',
-      border: '2px solid var(--color-bad-border)',
-      borderRadius: '8px',
-      overflow: 'hidden',
-      position: 'relative',
-      minHeight: '280px',
+  const pages = {
+    home: {
+      title: 'Home',
+      text: 'Welcome to our service. Browse products, manage your account, or get help below.',
+      helpItems: [
+        { icon: <PhoneIcon />, label: '1-800-555-0199' },
+        { icon: <EmailIcon />, label: 'support@example.com' },
+        { icon: <ChatIcon />, label: 'Live Chat' },
+        { icon: <FaqIcon />, label: 'FAQ' },
+      ],
     },
-    pageContent: {
-      padding: '20px',
-      minHeight: '200px',
+    products: {
+      title: 'Products',
+      text: 'View our full product catalog. Need assistance choosing? Help is below.',
+      helpItems: [
+        { icon: <FaqIcon />, label: 'FAQ' },
+        { icon: <ChatIcon />, label: 'Live Chat' },
+        { icon: <PhoneIcon />, label: '1-800-555-0199' },
+      ],
     },
-    pageTitle: {
-      fontSize: '16px',
-      fontWeight: '600',
-      color: 'var(--color-text)',
-      marginBottom: '8px',
-    },
-    pageText: {
-      fontSize: '13px',
-      color: 'var(--color-text-muted)',
-      lineHeight: '1.6',
-    },
-    helpButton: {
-      position: 'absolute',
-      width: '45px',
-      height: '45px',
-      borderRadius: '50%',
-      background: '#f87171',
-      border: 'none',
-      color: '#fff',
-      cursor: 'pointer',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      boxShadow: '0 4px 12px rgba(239, 68, 68, 0.3)',
-      transition: 'all 150ms ease',
-      fontSize: '12px',
-    },
-    chatBox: {
-      position: 'absolute',
-      background: 'var(--color-surface-overlay)',
-      border: '1px solid var(--color-border)',
-      borderRadius: '8px',
-      boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)',
-      zIndex: 100,
-    },
-    chatHeader: {
-      padding: '12px 16px',
-      background: '#f87171',
-      color: '#fff',
-      borderRadius: '8px 8px 0 0',
-      fontSize: '13px',
-      fontWeight: '600',
-    },
-    chatContent: {
-      padding: '12px 16px',
-      fontSize: '12px',
-      color: 'var(--color-text)',
-      lineHeight: '1.5',
-    },
-    warning: {
-      marginTop: '16px',
-      padding: '12px',
-      background: 'rgba(239, 68, 68, 0.1)',
-      border: '1px solid rgba(239, 68, 68, 0.3)',
-      borderRadius: '6px',
-      fontSize: '13px',
-      color: '#f87171',
+    account: {
+      title: 'My Account',
+      text: 'Manage your profile and billing details. Support options are below.',
+      helpItems: [
+        { icon: <EmailIcon />, label: 'help@example.com' },
+        { icon: <FaqIcon />, label: 'Help Center' },
+        { icon: <PhoneIcon />, label: '1-800-555-0199' },
+        { icon: <ChatIcon />, label: 'Chat' },
+      ],
     },
   }
 
-  const pageData = [
-    {
-      id: 'page1',
-      label: 'Pricing',
-      title: 'Pricing Plans',
-      description: 'The help button is in the bottom-right corner on this page.',
-      buttonPosition: { bottom: '20px', right: '20px' },
-      chatPosition: { bottom: '80px', right: '20px', width: '250px' },
-    },
-    {
-      id: 'page2',
-      label: 'Features',
-      title: 'Features Overview',
-      description: 'On this page, the help button moved to the top-right corner!',
-      buttonPosition: { top: '20px', right: '20px' },
-      chatPosition: { top: '70px', right: '20px', width: '280px' },
-    },
-    {
-      id: 'page3',
-      label: 'Docs',
-      title: 'Documentation',
-      description: 'On the docs page, the help button is on the left side in the middle.',
-      buttonPosition: { top: '50%', left: '20px', transform: 'translateY(-50%)' },
-      chatPosition: { top: '50%', left: '80px', transform: 'translateY(-50%)', width: '300px' },
-    },
-  ]
-
-  // Get current page data
-  const currentPageData = pageData.find((p) => p.id === currentPage)
-
-  const tabsData = pageData.map((page) => ({
-    id: page.id,
-    label: page.label,
-    content: (
-      <div style={styles.pageContent}>
-        <h3 style={styles.pageTitle}>{page.title}</h3>
-        <p style={styles.pageText}>{page.description}</p>
-      </div>
-    ),
-  }))
-
-  // Store active page in tabsData by tracking which tab is active
-  const handleTabChange = (pageId) => {
-    setCurrentPage(pageId)
-  }
+  const borderColor = 'var(--color-bad-border)'
 
   return (
-    <div style={styles.container}>
-      <div
-        onKeyDown={(e) => {
-          // Manually sync tab changes (since we need to track currentPage)
-          const currentIndex = pageData.findIndex((p) => p.id === currentPage)
-          if (e.key === 'ArrowRight') {
-            const nextId = pageData[(currentIndex + 1) % pageData.length].id
-            setCurrentPage(nextId)
-          } else if (e.key === 'ArrowLeft') {
-            const prevId = pageData[(currentIndex - 1 + pageData.length) % pageData.length].id
-            setCurrentPage(prevId)
-          }
-        }}
-      >
-        <PageSwitcher
-          label="Page simulator"
-          pages={tabsData}
-          defaultPage="page1"
-        />
+    <div
+      style={{
+        background: 'var(--color-surface-raised)',
+        border: `2px solid ${borderColor}`,
+        borderRadius: '8px',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Page tabs */}
+      <div style={{ display: 'flex', borderBottom: '1px solid var(--color-border)' }}>
+        {Object.entries(pages).map(([id, page]) => (
+          <button
+            key={id}
+            onClick={() => setActivePage(id)}
+            className="consistenthelp-btn"
+            style={{
+              flex: 1,
+              padding: '8px',
+              fontSize: '12px',
+              fontWeight: activePage === id ? '700' : '400',
+              fontFamily: 'var(--font-sans)',
+              color: activePage === id ? 'var(--color-text)' : 'var(--color-text-muted)',
+              background: activePage === id ? 'var(--color-surface)' : 'transparent',
+              border: 'none',
+              borderBottom: activePage === id ? '2px solid #f87171' : '2px solid transparent',
+              cursor: 'pointer',
+            }}
+          >
+            {page.title}
+          </button>
+        ))}
       </div>
 
-      <button
-        className="consistenthelp-btn"
-        style={{ ...styles.helpButton, ...currentPageData.buttonPosition }}
-        onClick={() => setChatOpen(!chatOpen)}
-        onMouseEnter={(e) => {
-          e.target.style.opacity = '0.85'
+      {/* Page content + help bar */}
+      <SimPage
+        title={pages[activePage].title}
+        text={pages[activePage].text}
+        helpItems={pages[activePage].helpItems}
+        color="bad"
+      />
+
+      <div
+        style={{
+          padding: '10px 14px',
+          background: 'rgba(239, 68, 68, 0.08)',
+          borderTop: '1px solid rgba(239, 68, 68, 0.2)',
+          fontSize: '12px',
+          color: '#f87171',
+          lineHeight: '1.5',
         }}
-        onMouseLeave={(e) => {
-          e.target.style.opacity = '1'
-        }}
-        aria-label="Open support chat"
       >
-        <ChatIcon />
-      </button>
-
-      {chatOpen && (
-        <div style={{ ...styles.chatBox, ...currentPageData.chatPosition }}>
-          <div style={styles.chatHeader}>Support Chat</div>
-          <div style={styles.chatContent}>
-            Help button position changes on every page! Users can't predict where to look.
-          </div>
-        </div>
-      )}
-
-      <div style={styles.warning}>
-        × <strong>Inconsistent help placement:</strong> The help button is in a different
-        position on each page (bottom-right, top-right, left-middle). Users must look
-        around to find help every time.
+        ✕ Switch pages — help items shuffle order, change labels, and some disappear.
+        Users can't rely on muscle memory to find the option they need.
       </div>
     </div>
   )
@@ -396,85 +270,78 @@ function BadExample() {
 
 export default function ConsistentHelp() {
   const description =
-    'Help mechanisms and support features must be placed in the same relative location each time they appear across pages. If a chat widget appears in the bottom-right corner on one page, it must appear in the bottom-right corner on all pages. Users should not have to hunt for help; they should know exactly where to find it based on learned expectations from previous pages.'
+    'If a set of pages includes help mechanisms (contact info, chat, FAQ), those mechanisms must appear in the same relative order on each page. The criterion doesn\'t require sites to provide help — but if help exists, its order must be predictable.'
 
   const whyItMatters = (
     <div style={{ lineHeight: '1.8' }}>
       <p style={{ marginBottom: '16px' }}>
-        Help and support features are often used by people struggling with a website.
-        They are already confused or frustrated. Moving the help button to a different
-        location on every page means they must now search for help instead of just
-        clicking where they know it will be. This compounds frustration and increases
-        cognitive load at the exact moment when users need support most.
+        Help and support features are used by people who are already struggling.
+        They're confused, frustrated, or stuck. The last thing they need is to hunt
+        for the help option they remember seeing on the previous page. Consistent
+        ordering lets users build reliable expectations: "Phone is first, then email,
+        then chat."
       </p>
 
       <p style={{ marginBottom: '16px' }}>
-        For users with cognitive disabilities, this inconsistency is especially
-        problematic. They may have developed a strategy: "When confused, click the help
-        button in the bottom-right corner." If that location changes, their strategy
-        breaks down and they must re-explore the interface to find help.
-      </p>
-
-      <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
-        Real-World Impact
-      </h3>
-      <p style={{ marginBottom: '16px' }}>
-        A person with dyscalculia is filling out a form to calculate taxes. They're
-        already stressed. They look for the help button in the bottom-right corner where
-        they found it on the previous page. It's not there. They don't find it on the
-        current page and give up trying to complete the form, even though help was
-        available in a different location.
-      </p>
-
-      <p style={{ marginBottom: '16px' }}>
-        A screen reader user who is overwhelmed by a page's complexity remembers: "Press
-        Alt+H to open the help menu." They expect consistent keyboard shortcuts and
-        locations. If help moves or changes its access method, they become lost.
-      </p>
-
-      <p style={{ marginBottom: '16px' }}>
-        A person with motor disabilities using eye-tracking has calibrated their system
-        to target a specific screen location for the help button. If it moves, their
-        eye-tracking calibration is now pointing at empty space, and they must recalibrate
-        or search for help manually.
+        For users with cognitive disabilities, this consistency is critical. They may
+        have developed a strategy — "When I need help, I look for the second item in
+        the help bar, that's email." If the order shuffles, their learned strategy
+        breaks down and they must re-scan the entire help section.
       </p>
 
       <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
-        What Consistency Means
+        What "Relative Order" Means
       </h3>
       <p style={{ marginBottom: '16px' }}>
-        Help mechanisms include:
+        The criterion uses the term "relative order" — this means the sequence of help
+        mechanisms in the DOM, not their absolute visual position. A help bar in the
+        footer that lists Phone → Email → Chat must maintain that order on every page.
+        The bar itself might be visually repositioned by responsive design, but the
+        internal order of its items must stay the same.
+      </p>
+
+      <p style={{ marginBottom: '16px' }}>
+        It's also fine for individual items to be absent on some pages. If the FAQ link
+        isn't relevant on the checkout page, it can be omitted — as long as the remaining
+        items (Phone, Email, Chat) keep their relative order intact.
+      </p>
+
+      <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
+        Four Types of Help Mechanisms
+      </h3>
+      <p style={{ marginBottom: '16px' }}>
+        WCAG 3.2.6 specifically identifies four categories of help that the criterion
+        applies to:
       </p>
       <ul style={{ marginBottom: '16px', paddingLeft: '20px', color: 'var(--color-text)' }}>
-        <li>Chat widgets or support buttons</li>
-        <li>Help links or "?" icons</li>
-        <li>Contact forms or support pages</li>
-        <li>Search functionality</li>
-        <li>FAQ sections</li>
-        <li>Keyboard shortcut assistance</li>
+        <li style={{ marginBottom: '6px' }}>
+          <strong>Human contact details</strong> — phone numbers, email addresses, office hours
+        </li>
+        <li style={{ marginBottom: '6px' }}>
+          <strong>Human contact mechanisms</strong> — live chat, video call, messaging
+        </li>
+        <li style={{ marginBottom: '6px' }}>
+          <strong>Self-help options</strong> — FAQ, knowledge base, help documentation
+        </li>
+        <li>
+          <strong>Automated contact mechanisms</strong> — chatbots, AI support
+        </li>
       </ul>
-
-      <p style={{ marginBottom: '16px' }}>
-        All of these should appear in the same location on every page where they appear.
-        If a page doesn't have help (which is unusual), that's acceptable. But if it does
-        exist, location must be consistent.
-      </p>
 
       <h3 style={{ marginTop: '24px', marginBottom: '12px', fontSize: '16px' }}>
-        Implementation Best Practices
+        The Bad Example Has Three Problems
       </h3>
-      <ul style={{ marginBottom: '16px', paddingLeft: '20px', color: 'var(--color-text)' }}>
-        <li>Use a shared layout component that includes help mechanisms</li>
-        <li>Define help placement in your design system</li>
-        <li>Position help prominently but not intrusively (avoid covering content)</li>
-        <li>Use consistent styling, icons, and labels for help across all pages</li>
-        <li>Document help placement in your design guidelines</li>
-        <li>Test multiple page types to ensure consistency</li>
-      </ul>
+      <p style={{ marginBottom: '16px' }}>
+        Look at the bad example above and switch between pages. The help bar violates
+        this criterion in three ways: the order of items shuffles (FAQ jumps to front
+        on Products), labels change between pages ("Live Chat" vs "Chat", "FAQ" vs "Help
+        Center"), and some items disappear without the others maintaining relative order.
+        Each of these forces the user to re-learn the help section on every page.
+      </p>
 
       <p>
-        Remember: <strong>consistent help placement removes friction and builds user confidence</strong>.
-        Users should be able to find help without thinking about it.
+        The fix is straightforward: define your help mechanisms once in a shared layout
+        component and render them in the same order on every page.
       </p>
     </div>
   )
@@ -483,69 +350,48 @@ export default function ConsistentHelp() {
     {
       id: 'G220',
       description:
-        'Providing a mechanism to access help that is in the same relative order on each page — the core technique for consistent help placement.',
+        'Providing a mechanism to access help that is in the same relative order on each page.',
+    },
+    {
+      id: 'G71',
+      description:
+        'Providing a help link on every web page — ensures help is discoverable regardless of where the user is.',
+    },
+    {
+      id: 'G193',
+      description:
+        'Providing help by an assistant in the web page — e.g., a chatbot or virtual assistant as one of the help mechanisms.',
     },
   ]
 
-  const goodCode = `// Shared Layout component with consistent help placement
-export function Layout({ children }) {
-  return (
-    <div style={{ position: 'relative' }}>
-      <header>{/* navigation */}</header>
-      <main>{children}</main>
-      <footer>{/* footer */}</footer>
-      
-      {/* Help widget always in the same position */}
-      <HelpChat position="bottom-right" />
-    </div>
-  )
-}
+  const goodCode = `<!-- Shared footer on every page -->
+<footer>
+  <nav aria-label="Help">
+    <a href="tel:+18005550199">Phone</a>
+    <a href="mailto:support@example.com">Email</a>
+    <button>Live Chat</button>
+    <a href="/faq">FAQ</a>
+  </nav>
+</footer>
 
-// Use Layout on all pages
-export function PricingPage() {
-  return (
-    <Layout>
-      {/* pricing content */}
-    </Layout>
-  )
-}
+<!-- Same order on every page.
+     Items can be omitted, but never reordered. -->`
 
-export function FeaturePage() {
-  return (
-    <Layout>
-      {/* features content */}
-    </Layout>
-  )
-}`
+  const badCode = `<!-- Home page footer -->
+<footer>
+  <a href="tel:...">Phone</a>
+  <a href="mailto:...">Email</a>
+  <button>Live Chat</button>
+  <a href="/faq">FAQ</a>
+</footer>
 
-  const badCode = `// WRONG: Help placement varies by page
-
-export function PricingPage() {
-  return (
-    <>
-      {/* pricing content */}
-      <HelpChat position="bottom-right" />
-    </>
-  )
-}
-
-export function FeaturePage() {
-  return (
-    <>
-      {/* features content */}
-      <HelpChat position="top-right" />
-    </>
-  )
-}
-
-export function DocPage() {
-  return (
-    <>
-      {/* docs content */}
-      <HelpChat position="left-middle" />
-    </>
-  )
-}`
+<!-- Products page footer — different order! -->
+<footer>
+  <a href="/faq">FAQ</a>
+  <button>Live Chat</button>
+  <a href="tel:...">Phone</a>
+  <!-- Email missing entirely -->
+</footer>`
 
   return (
     <>
@@ -568,6 +414,20 @@ export function DocPage() {
         badCode={badCode}
         whyItMatters={whyItMatters}
         techniques={techniques}
+        relatedCriteria={[
+          {
+            criterion: '3.2.3',
+            path: '/understandable/consistent-navigation',
+            label: 'Consistent Navigation',
+            reason: 'Component order consistency',
+          },
+          {
+            criterion: '3.2.4',
+            path: '/understandable/consistent-identification',
+            label: 'Consistent Identification',
+            reason: 'Component naming consistency',
+          },
+        ]}
       />
     </>
   )

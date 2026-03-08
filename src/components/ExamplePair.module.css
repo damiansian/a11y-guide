@@ -263,6 +263,68 @@ a.criterionBadge:hover {
   white-space: nowrap;
 }
 
+/* ── Related Criteria ── */
+.relatedSection {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.relatedTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+}
+
+.relatedList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.relatedLink {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  text-decoration: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.relatedLink:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.relatedLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.relatedId {
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.relatedName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.relatedReason {
+  font-size: var(--text-sm);
+  color: var(--color-text-faint);
+  margin-left: auto;
+}
+
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .grid {

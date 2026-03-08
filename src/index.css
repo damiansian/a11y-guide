@@ -11,6 +11,7 @@
   --color-surface-overlay: #1f2937;
   --color-border: #2a3441;
   --color-border-subtle: #1e2733;
+  --color-input-border: #64748b;  /* 3.4:1 against --color-surface for SC 1.4.11 */
 
   /* ── Text Colors ── */
   --color-text: #e2e8f0;

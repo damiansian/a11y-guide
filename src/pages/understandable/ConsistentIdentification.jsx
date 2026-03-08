@@ -333,6 +333,16 @@ export default function ConsistentIdentification() {
       description:
         'Using labels, names, and text alternatives consistently for content that has the same functionality — the foundational technique.',
     },
+    {
+      id: 'F31',
+      description:
+        'Failure due to using two different labels for the same function in different parts of a web page.',
+    },
+    {
+      id: 'G138',
+      description:
+        'Using semantic markup whenever color cues are used — reinforces consistent identification through structure, not just naming.',
+    },
   ]
 
   const goodCode = `// Use a reusable SearchButton component
@@ -412,6 +422,14 @@ export function StorePage() {
         badCode={badCode}
         whyItMatters={whyItMatters}
         techniques={techniques}
+        relatedCriteria={[
+          {
+            criterion: '3.2.3',
+            path: '/understandable/consistent-navigation',
+            label: 'Consistent Navigation',
+            reason: 'Same consistency principle',
+          },
+        ]}
       />
     </>
   )

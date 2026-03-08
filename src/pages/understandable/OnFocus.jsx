@@ -7,7 +7,7 @@ function GoodExample() {
     width: '100%',
     padding: '10px',
     background: 'var(--color-surface)',
-    border: '2px solid var(--color-border)',
+    border: '2px solid var(--color-input-border)',
     borderRadius: '6px',
     color: 'var(--color-text)',
     fontSize: '14px',
@@ -175,11 +175,15 @@ function BadExample() {
     setDialogField(null)
   }
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape') closeDialog()
+  }
+
   const inputStyle = {
     width: '100%',
     padding: '10px',
     background: 'var(--color-surface)',
-    border: '2px solid var(--color-border)',
+    border: '2px solid var(--color-input-border)',
     borderRadius: '6px',
     color: 'var(--color-text)',
     fontSize: '14px',
@@ -299,6 +303,7 @@ function BadExample() {
           }}
           role="dialog"
           aria-labelledby="help-dialog-title"
+          onKeyDown={handleKeyDown}
         >
           <div
             id="help-dialog-title"
@@ -502,6 +507,14 @@ function openHelpDialog(field) {
         badCode={badCode}
         whyItMatters={whyItMatters}
         techniques={techniques}
+        relatedCriteria={[
+          {
+            criterion: '3.2.2',
+            path: '/understandable/on-input',
+            label: 'On Input',
+            reason: 'Both address context changes',
+          },
+        ]}
       />
     </>
   )

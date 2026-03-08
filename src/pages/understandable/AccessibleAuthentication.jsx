@@ -112,7 +112,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -160,7 +160,7 @@ function GoodExample() {
                   flex: 1,
                   padding: '10px 12px',
                   background: 'var(--color-surface)',
-                  border: '2px solid var(--color-border)',
+                  border: '2px solid var(--color-input-border)',
                   borderRadius: '4px',
                   color: 'var(--color-text)',
                   fontSize: '14px',
@@ -174,7 +174,7 @@ function GoodExample() {
                 style={{
                   padding: '8px 12px',
                   background: 'var(--color-surface)',
-                  border: '2px solid var(--color-border)',
+                  border: '2px solid var(--color-input-border)',
                   borderRadius: '4px',
                   color: 'var(--color-primary)',
                   cursor: 'pointer',
@@ -406,7 +406,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -439,7 +439,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -487,7 +487,7 @@ function BadExample() {
                     padding: '6px 12px',
                     background: answer === word ? 'var(--color-primary)' : 'var(--color-surface)',
                     color: answer === word ? '#0a0e1a' : 'var(--color-text)',
-                    border: `2px solid ${answer === word ? 'var(--color-primary)' : 'var(--color-border)'}`,
+                    border: `2px solid ${answer === word ? 'var(--color-primary)' : 'var(--color-input-border)'}`,
                     borderRadius: '4px',
                     cursor: 'pointer',
                     fontSize: '13px',
@@ -650,6 +650,11 @@ export default function AccessibleAuthentication() {
       description:
         'Providing properly marked up email and password inputs with correct autocomplete attributes.',
     },
+    {
+      id: 'G219',
+      description:
+        'Ensuring that an alternative authentication method is available that does not rely on a cognitive function test.',
+    },
   ]
 
   const goodCode = `{/* Allow password managers */}
@@ -713,6 +718,14 @@ export default function AccessibleAuthentication() {
       badCode={badCode}
       whyItMatters={whyItMatters}
       techniques={techniques}
+      relatedCriteria={[
+        {
+          criterion: '3.3.7',
+          path: '/understandable/redundant-entry',
+          label: 'Redundant Entry',
+          reason: 'Allow password managers and paste',
+        },
+      ]}
     />
   )
 }

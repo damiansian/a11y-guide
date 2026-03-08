@@ -374,6 +374,20 @@ export function ProductsPage() {
         badCode={badCode}
         whyItMatters={whyItMatters}
         techniques={techniques}
+        relatedCriteria={[
+          {
+            criterion: '3.2.4',
+            path: '/understandable/consistent-identification',
+            label: 'Consistent Identification',
+            reason: 'Same consistency principle',
+          },
+          {
+            criterion: '3.2.6',
+            path: '/understandable/consistent-help',
+            label: 'Consistent Help',
+            reason: 'Help order consistency',
+          },
+        ]}
       />
     </>
   )

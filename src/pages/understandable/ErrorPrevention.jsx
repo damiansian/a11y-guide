@@ -234,7 +234,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -265,7 +265,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -296,7 +296,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -446,7 +446,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -477,7 +477,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -508,7 +508,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -694,6 +694,20 @@ const handleReview = () => {
       badCode={badCode}
       whyItMatters={whyItMatters}
       techniques={techniques}
+      relatedCriteria={[
+        {
+          criterion: '3.3.3',
+          path: '/understandable/error-suggestion',
+          label: 'Error Suggestion',
+          reason: 'Provide correction guidance',
+        },
+        {
+          criterion: '3.3.7',
+          path: '/understandable/redundant-entry',
+          label: 'Redundant Entry',
+          reason: 'Avoid re-entry on errors',
+        },
+      ]}
     />
   )
 }

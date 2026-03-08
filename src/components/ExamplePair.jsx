@@ -1,4 +1,5 @@
 import { useState, useId } from 'react'
+import { Link } from 'react-router-dom'
 import styles from './ExamplePair.module.css'
 
 const wcagSlugs = {
@@ -79,6 +80,7 @@ export default function ExamplePair({
   whyItMatters,
   techniques,
   testing,
+  relatedCriteria,
 }) {
   const [showGoodCode, setShowGoodCode] = useState(false)
   const [showBadCode, setShowBadCode] = useState(false)
@@ -207,6 +209,24 @@ export default function ExamplePair({
               <li key={t.id} className={styles.technique}>
                 <code className={styles.techniqueId}>{t.id}</code>
                 <span>{t.description}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ── Related Criteria ── */}
+      {relatedCriteria && relatedCriteria.length > 0 && (
+        <section className={styles.relatedSection}>
+          <h2 className={styles.relatedTitle}>Related Criteria</h2>
+          <ul className={styles.relatedList}>
+            {relatedCriteria.map((r) => (
+              <li key={r.criterion}>
+                <Link to={r.path} className={styles.relatedLink}>
+                  <code className={styles.relatedId}>{r.criterion}</code>
+                  <span className={styles.relatedName}>{r.label}</span>
+                  <span className={styles.relatedReason}>{r.reason}</span>
+                </Link>
               </li>
             ))}
           </ul>

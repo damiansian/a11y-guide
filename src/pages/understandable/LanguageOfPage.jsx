@@ -1,105 +1,101 @@
-import { useRef, useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import ExamplePair from '../../components/ExamplePair'
 
-// Reusable audio player for screen reader demos
-function AudioDemo({ src, label, isCorrect }) {
-  const audioRef = useRef(null)
-  const [playing, setPlaying] = useState(false)
+function SpeakButton({ text, lang, voiceLabel }) {
+  const [speaking, setSpeaking] = useState(false)
+  const [ready, setReady] = useState(false)
+  const resumeTimer = useRef(null)
 
-  const toggle = () => {
-    const audio = audioRef.current
-    if (!audio) return
-    if (playing) {
-      audio.pause()
-      audio.currentTime = 0
-      setPlaying(false)
-    } else {
-      audio.play()
-      setPlaying(true)
+  useEffect(() => {
+    const check = () => {
+      if (window.speechSynthesis.getVoices().length > 0) setReady(true)
     }
+    check()
+    window.speechSynthesis.addEventListener('voiceschanged', check)
+    return () => {
+      window.speechSynthesis.removeEventListener('voiceschanged', check)
+      window.speechSynthesis.cancel()
+      clearInterval(resumeTimer.current)
+    }
+  }, [])
+
+  const handleSpeak = () => {
+    const synth = window.speechSynthesis
+    synth.cancel()
+    clearInterval(resumeTimer.current)
+
+    const voices = synth.getVoices()
+    const voice = voices.find((v) => v.lang.startsWith(lang))
+
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = lang
+    utterance.rate = 0.9
+    if (voice) utterance.voice = voice
+    utterance.onend = () => {
+      setSpeaking(false)
+      clearInterval(resumeTimer.current)
+    }
+    utterance.onerror = () => {
+      setSpeaking(false)
+      clearInterval(resumeTimer.current)
+    }
+
+    setSpeaking(true)
+    synth.speak(utterance)
+
+    // Chrome bug workaround: it pauses after ~15s, so keep resuming
+    resumeTimer.current = setInterval(() => {
+      if (!synth.speaking) {
+        clearInterval(resumeTimer.current)
+        setSpeaking(false)
+      } else {
+        synth.pause()
+        synth.resume()
+      }
+    }, 5000)
   }
 
-  const handleEnded = () => setPlaying(false)
-
-  const accent = isCorrect
-    ? { color: '#4ade80', border: 'rgba(74,222,128,0.4)', bg: 'rgba(74,222,128,0.15)' }
-    : { color: '#f87171', border: 'rgba(248,113,113,0.4)', bg: 'rgba(248,113,113,0.15)' }
+  const handleStop = () => {
+    window.speechSynthesis.cancel()
+    clearInterval(resumeTimer.current)
+    setSpeaking(false)
+  }
 
   return (
-    <div
+    <button
+      className="langpage-btn"
+      onClick={speaking ? handleStop : handleSpeak}
+      disabled={!ready}
       style={{
-        background: '#0a0e1a',
-        border: '2px solid #2a3441',
-        borderRadius: '8px',
-        padding: '16px',
-        marginTop: '12px',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '6px',
+        padding: '8px 16px',
+        background: speaking ? '#555' : '#2d2d3f',
+        color: '#e0e0e0',
+        border: '1px solid #444',
+        borderRadius: '6px',
+        cursor: ready ? 'pointer' : 'not-allowed',
+        opacity: ready ? 1 : 0.5,
+        fontSize: '0.8rem',
+        fontFamily: 'var(--font-sans)',
       }}
+      aria-label={speaking ? 'Stop audio demo' : `Play ${voiceLabel} pronunciation demo`}
     >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '8px',
-        }}
-      >
-        <span
-          style={{
-            fontSize: '11px',
-            color: '#94a3b8',
-            textTransform: 'uppercase',
-            letterSpacing: '0.5px',
-            fontWeight: '600',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-          }}
-        >
-          <span
-            style={{
-              display: 'inline-block',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              background: accent.color,
-            }}
-          />
-          Listen to screen reader
-        </span>
-        <button
-          className="langpage-btn"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '4px 12px',
-            background: playing ? accent.bg : 'transparent',
-            border: `1px solid ${accent.border}`,
-            borderRadius: '4px',
-            color: accent.color,
-            fontSize: '12px',
-            fontFamily: 'var(--font-sans)',
-            fontWeight: '600',
-            cursor: 'pointer',
-          }}
-          onClick={toggle}
-          aria-label={playing ? 'Stop audio demo' : `Play ${label} pronunciation demo`}
-        >
-          {playing ? '■ Stop' : '▶ Listen'}
-          <span style={{ fontSize: '11px', fontWeight: '400', color: '#94a3b8' }}>
-            ({label})
-          </span>
-        </button>
-      </div>
-      <audio ref={audioRef} src={src} preload="metadata" onEnded={handleEnded} />
-    </div>
+      {speaking ? '⏹ Stop' : '▶ Listen'}
+      <span style={{ color: '#a3a3a3', fontSize: '0.7rem' }}>({voiceLabel})</span>
+    </button>
   )
 }
 
-// Good example: HTML with lang="en"
-function GoodExample() {
+// Shared demo component with hasLangAttr toggle
+function LanguagePageDemo({ hasLangAttr }) {
   const sampleText =
     'The quick brown fox jumps over the lazy dog. This is a complete English sentence with all 26 letters of the alphabet.'
+
+  const borderColor = hasLangAttr ? 'var(--color-good-border)' : 'var(--color-bad-border)'
+  const bgColor = hasLangAttr ? 'var(--color-good-bg)' : 'var(--color-bad-bg)'
+  const badgeColor = hasLangAttr ? '#0f7b3f' : '#b71c1c'
 
   return (
     <>
@@ -110,120 +106,88 @@ function GoodExample() {
         }
       `}</style>
       <div>
+        {/* Code preview */}
         <div
           style={{
-            background: 'var(--color-surface-raised)',
-            border: '2px solid var(--color-good-border)',
-            borderRadius: '8px',
-            padding: '20px',
-            marginBottom: '16px',
+            background: '#1a1f2e',
+            border: '1px solid #2a3441',
+            borderRadius: '6px',
+            padding: '14px',
+            fontSize: '13px',
+            fontFamily: 'var(--font-mono)',
+            marginBottom: '12px',
+            color: '#cbd5e1',
+          }}
+        >
+          {hasLangAttr ? (
+            <>
+              &lt;html <span style={{ color: '#4ade80' }}>lang="en"</span>&gt;
+            </>
+          ) : (
+            <>&lt;html&gt;</>
+          )}
+        </div>
+
+        {/* English text block */}
+        <div
+          style={{
+            background: bgColor,
+            border: `1px solid ${borderColor}`,
+            borderRadius: '6px',
+            padding: '14px 18px',
+            fontSize: '0.95rem',
+            lineHeight: '1.7',
+            color: 'var(--color-text)',
+          }}
+        >
+          <p style={{ margin: 0 }}>{sampleText}</p>
+        </div>
+
+        {/* Badge */}
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            marginTop: '10px',
+            padding: '3px 10px',
+            background: badgeColor,
+            color: '#fff',
+            borderRadius: '12px',
+            fontSize: '0.7rem',
+            fontWeight: 700,
+            letterSpacing: '0.04em',
+          }}
+        >
+          {hasLangAttr ? 'lang="en"' : 'no lang attr'}
+        </div>
+
+        {/* Screen reader audio section */}
+        <div
+          style={{
+            marginTop: '16px',
+            padding: '12px 16px',
+            background: '#1e1e2e',
+            borderRadius: '6px',
           }}
         >
           <div
             style={{
-              background: '#1a1f2e',
-              border: '1px solid #2a3441',
-              borderRadius: '6px',
-              padding: '14px',
-              fontSize: '13px',
-              fontFamily: 'var(--font-mono)',
-              marginBottom: '12px',
-              color: '#cbd5e1',
+              color: '#a3a3a3',
+              marginBottom: '8px',
+              fontSize: '0.7rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
+              fontFamily: 'var(--font-sans)',
             }}
           >
-            &lt;html <span style={{ color: '#4ade80' }}>lang="en"</span>&gt;
+            Listen to screen reader
           </div>
-          <p style={{ color: 'var(--color-text)', lineHeight: '1.8' }}>
-            {sampleText} A screen reader configured for any language will
-            automatically switch to English pronunciation for this content.
-          </p>
+          <SpeakButton
+            text={sampleText}
+            lang={hasLangAttr ? 'en-US' : 'fr-FR'}
+            voiceLabel={hasLangAttr ? 'English voice' : 'French voice reading English'}
+          />
         </div>
-
-        <AudioDemo
-          src="/audio/lang-page-good.mp3"
-          label="English voice"
-          isCorrect={true}
-        />
-
-        <p
-          style={{
-            fontSize: '12px',
-            color: '#94a3b8',
-            marginTop: '12px',
-            lineHeight: '1.6',
-          }}
-        >
-          ✓ The HTML lang attribute tells the screen reader to use English
-          pronunciation rules, regardless of the user's system language. Press
-          "Listen" to hear correct English pronunciation.
-        </p>
-      </div>
-    </>
-  )
-}
-
-// Bad example: HTML without lang attribute
-function BadExample() {
-  const sampleText =
-    'The quick brown fox jumps over the lazy dog. This is a complete English sentence with all 26 letters of the alphabet.'
-
-  return (
-    <>
-      <style>{`
-        .langpage-btn:focus-visible {
-          outline: 2px solid #38bdf8;
-          outline-offset: 2px;
-        }
-      `}</style>
-      <div role="presentation">
-        <div
-          style={{
-            background: 'var(--color-surface-raised)',
-            border: '2px solid var(--color-bad-border)',
-            borderRadius: '8px',
-            padding: '20px',
-            marginBottom: '16px',
-          }}
-        >
-          <div
-            style={{
-              background: '#1a1f2e',
-              border: '1px solid #2a3441',
-              borderRadius: '6px',
-              padding: '14px',
-              fontSize: '13px',
-              fontFamily: 'var(--font-mono)',
-              marginBottom: '12px',
-              color: '#cbd5e1',
-            }}
-          >
-            &lt;html&gt;
-          </div>
-          <p style={{ color: 'var(--color-text)', lineHeight: '1.8' }}>
-            {sampleText} A screen reader configured for French will apply French
-            pronunciation rules to this English text.
-          </p>
-        </div>
-
-        <AudioDemo
-          src="/audio/lang-page-bad.mp3"
-          label="French voice reading English"
-          isCorrect={false}
-        />
-
-        <p
-          style={{
-            fontSize: '12px',
-            color: '#f87171',
-            marginTop: '12px',
-            lineHeight: '1.6',
-          }}
-        >
-          × Without the lang attribute, screen readers default to the user's
-          system language. Press "Listen" to hear how a French voice mangles
-          English text — this is what a French-speaking screen reader user would
-          hear.
-        </p>
       </div>
     </>
   )
@@ -338,12 +302,20 @@ export default function LanguageOfPage() {
       title="Language of Page"
       principle="Understandable"
       description={description}
-      goodExample={<GoodExample />}
-      badExample={<BadExample />}
+      goodExample={<LanguagePageDemo hasLangAttr />}
+      badExample={<LanguagePageDemo hasLangAttr={false} />}
       goodCode={goodCode}
       badCode={badCode}
       whyItMatters={whyItMatters}
       techniques={techniques}
+      relatedCriteria={[
+        {
+          criterion: '3.1.2',
+          path: '/understandable/language-of-parts',
+          label: 'Language of Parts',
+          reason: 'Part-level language marking',
+        },
+      ]}
     />
   )
 }

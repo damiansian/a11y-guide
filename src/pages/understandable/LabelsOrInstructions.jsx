@@ -116,7 +116,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -190,7 +190,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -332,7 +332,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -352,7 +352,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -533,6 +533,20 @@ export default function LabelsOrInstructions() {
       badCode={badCode}
       whyItMatters={whyItMatters}
       techniques={techniques}
+      relatedCriteria={[
+        {
+          criterion: '3.3.1',
+          path: '/understandable/error-identification',
+          label: 'Error Identification',
+          reason: 'Clear labels prevent errors',
+        },
+        {
+          criterion: '3.3.7',
+          path: '/understandable/redundant-entry',
+          label: 'Redundant Entry',
+          reason: 'Labels support data management',
+        },
+      ]}
     />
   )
 }

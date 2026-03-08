@@ -203,7 +203,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: `2px solid ${errors.name ? '#f87171' : 'var(--color-border)'}`,
+                border: `2px solid ${errors.name ? '#f87171' : 'var(--color-input-border)'}`,
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -247,7 +247,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: `2px solid ${errors.email ? '#f87171' : 'var(--color-border)'}`,
+                border: `2px solid ${errors.email ? '#f87171' : 'var(--color-input-border)'}`,
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -292,7 +292,7 @@ function GoodExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: `2px solid ${errors.phone ? '#f87171' : 'var(--color-border)'}`,
+                border: `2px solid ${errors.phone ? '#f87171' : 'var(--color-input-border)'}`,
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -470,7 +470,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -501,7 +501,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -532,7 +532,7 @@ function BadExample() {
                 width: '100%',
                 padding: '10px 12px',
                 background: 'var(--color-surface)',
-                border: '2px solid var(--color-border)',
+                border: '2px solid var(--color-input-border)',
                 borderRadius: '4px',
                 color: 'var(--color-text)',
                 fontSize: '14px',
@@ -719,6 +719,20 @@ export default function ErrorIdentification() {
       badCode={badCode}
       whyItMatters={whyItMatters}
       techniques={techniques}
+      relatedCriteria={[
+        {
+          criterion: '3.3.3',
+          path: '/understandable/error-suggestion',
+          label: 'Error Suggestion',
+          reason: 'Error guidance and feedback',
+        },
+        {
+          criterion: '3.3.2',
+          path: '/understandable/labels-or-instructions',
+          label: 'Labels or Instructions',
+          reason: 'Prevent errors with clear labels',
+        },
+      ]}
     />
   )
 }
